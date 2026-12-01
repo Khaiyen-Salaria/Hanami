@@ -160,7 +160,7 @@ def preserve_approved_email(mapper, connection, target):
             for attribute in inspect(target).attrs
             if attribute.history.has_changes()
         }
-        if changed - {"status", "updated_at", "queue"}:
+        if changed - {"status", "updated_at", "queue", "client_id"}:
             raise ValueError(
                 "Approved email content is immutable; compose a new draft."
             )
