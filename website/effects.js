@@ -16,7 +16,7 @@
   });
 
   if ("IntersectionObserver" in window) {
-    const selectors = ".section-heading,.workspace-gallery,.feature-card,.lifecycle-grid>li,.ownership-copy,.ownership-diagram,.os-card,.resource-list>a,.faq-intro,.faq-list>details,.closing,.search-panel,.library-heading,.library-card,.library-reference,.prose>h2,.faq-group>h2";
+    const selectors = ".support-copy,.support-card,.section-heading,.workspace-gallery,.feature-card,.lifecycle-grid>li,.ownership-copy,.ownership-diagram,.os-card,.resource-list>a,.faq-intro,.faq-list>details,.closing,.search-panel,.library-heading,.library-card,.library-reference,.prose>h2,.faq-group>h2";
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -35,7 +35,7 @@
 
   // Pointer effects stay local to the hovered surface, with no permanent frame loop.
   const pointer = matchMedia("(hover: hover) and (pointer: fine)");
-  document.querySelectorAll(".feature-card,.os-card,.library-card,.ownership-diagram,.workspace-gallery").forEach(element => {
+  document.querySelectorAll(".support-card,.feature-card,.os-card,.library-card,.ownership-diagram,.workspace-gallery").forEach(element => {
     let frame = 0;
     const reset = () => {
       cancelAnimationFrame(frame);
