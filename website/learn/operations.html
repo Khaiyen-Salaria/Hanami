@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Hosting, Deployment &amp; Operations | Hanami CRM</title>
+<meta name="description" content="Deploy, configure, back up, restore, and maintain your self-hosted Hanami instance.">
+
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f7fb">
+<link rel="canonical" href="https://khaiyen-salaria.github.io/Hanami/learn/operations.html">
+<link rel="icon" href="../assets/brand/hanami-mark.png" type="image/png">
+<link rel="preload" href="../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/hanami-flow-medium.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hanami CRM">
+<meta property="og:title" content="Self-Hosting, Deployment &amp; Operations | Hanami CRM">
+<meta property="og:description" content="Deploy, configure, back up, restore, and maintain your self-hosted Hanami instance."><meta property="og:url" content="https://khaiyen-salaria.github.io/Hanami/learn/operations.html">
+<meta property="og:image" content="https://khaiyen-salaria.github.io/Hanami/assets/social-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hanami CRM. Your freelance business, in full bloom.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Self-Hosting, Deployment &amp; Operations | Hanami CRM">
+<meta name="twitter:description" content="Deploy, configure, back up, restore, and maintain your self-hosted Hanami instance."><meta name="twitter:image" content="https://khaiyen-salaria.github.io/Hanami/assets/social-preview.png">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../effects.css">
+<script src="../theme.js"></script><script src="../script.js" defer></script><script src="../docs.js" defer></script><script src="../effects.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://khaiyen-salaria.github.io/Hanami/learn/operations.html#webpage", "url": "https://khaiyen-salaria.github.io/Hanami/learn/operations.html", "name": "Self-Hosting, Deployment & Operations | Hanami CRM", "description": "Deploy, configure, back up, restore, and maintain your self-hosted Hanami instance.", "inLanguage": "en", "isPartOf": {"@id": "https://khaiyen-salaria.github.io/Hanami/#website"}, "about": {"@id": "https://khaiyen-salaria.github.io/Hanami/#software"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hanami CRM", "item": "https://khaiyen-salaria.github.io/Hanami/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://khaiyen-salaria.github.io/Hanami/documentation.html"}, {"@type": "ListItem", "position": 3, "name": "A workspace that keeps running", "item": "https://khaiyen-salaria.github.io/Hanami/learn/operations.html"}]}]}</script>
+</head><body class="docs-page" data-site-root="../">
+<div class="reading-progress" aria-hidden="true"></div>
+<svg aria-hidden="true" class="svg-definitions" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></symbol>
+<symbol id="external" viewbox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></symbol>
+<symbol id="github" viewbox="0 0 24 24"><path d="M9 19c-4 1-4-2-5-2m10 5v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4s-1.2-.4-4.1 1.5a14 14 0 0 0-7.5 0C3.7-.2 2.5.2 2.5.2a5.3 5.3 0 0 0-.1 4 5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3a3.4 3.4 0 0 0-1 2.6V22" transform="translate(2 1) scale(.88)"></path></symbol>
+<symbol id="people" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-17a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v3"></path></symbol>
+<symbol id="board" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="M9 3v18m6-18v18M6 7v4m6-4v7m6-7v10"></path></symbol>
+<symbol id="document" viewbox="0 0 24 24"><path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8m-8 4h5"></path></symbol>
+<symbol id="check" viewbox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+<symbol id="server" viewbox="0 0 24 24"><rect height="7" rx="2" width="18" x="3" y="3"></rect><rect height="7" rx="2" width="18" x="3" y="14"></rect><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5m-5 11h5"></path></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner wrap">
+<a aria-label="Hanami CRM home" class="brand" href="../index.html"><img alt="" aria-hidden="true" class="brand-mark" height="1254" src="../assets/brand/hanami-mark.png" width="1254"/>hanami <span class="brand-tag">CRM</span></a>
+<nav aria-label="Main navigation" id="main-nav"><a href="../requirements.html">Features</a><a aria-current="page" href="../documentation.html">Docs</a><a href="../faq.html">FAQs</a><a class="nav-install" href="../installation.html">Get Hanami ↗</a></nav>
+<div class="nav-actions"><button aria-pressed="false" class="icon-button motion-toggle nav-motion" hidden="" type="button"><span aria-hidden="true" class="motion-symbol">Ⅱ</span><span class="motion-label sr-only">Pause motion</span></button><button aria-label="Switch to dark mode" class="icon-button theme-toggle" hidden="" type="button"><svg aria-hidden="true" class="icon moon" viewbox="0 0 24 24"><path d="M20 13a8 8 0 0 1-9-9 8.5 8.5 0 1 0 9 9Z"></path></svg><svg aria-hidden="true" class="icon sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg></button><a class="button button-small button-primary" href="../installation.html">Get Hanami<span aria-hidden="true">↗</span></a><button aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation" class="icon-button menu-toggle" hidden="" type="button"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path class="menu-open-icon" d="M4 8h16M4 16h16"></path><path class="menu-close-icon" d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+</div>
+</header>
+<main id="main" class="wrap">
+<header class="doc-hero">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Hanami</a><span aria-hidden="true">/</span><a href="../documentation.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Deployment & operations</span></nav>
+<p class="eyebrow">Deployment & operations</p><h1>A workspace that keeps running</h1><p class="doc-intro">Deploy, configure, back up, restore, and maintain your self-hosted Hanami instance.</p>
+<div class="doc-actions"><a class="button button-secondary button-small" href="../assets/documents/operations.md" download>Download Markdown ↓</a><a class="inline-link" href="https://github.com/Khaiyen-Salaria/Hanami/blob/main/docs/deployment.md">View source on GitHub ↗</a></div>
+</header>
+<div class="reading-layout"><aside class="reader-sidebar"><details class="reader-menu" open><summary>Explore the docs</summary><nav aria-label="Documentation"><a href="../documentation.html">Documentation home</a><a href="../requirements.html">Features & requirements</a><a href="../installation.html">Install Hanami</a><a href="first-run.html">Your first workspace</a><a href="readme.html">README</a><a href="user-guide.html">User guide</a><a href="operations.html" aria-current="page">Deployment & operations</a><a href="architecture.html">Architecture</a><a href="validation.html">Validation record</a><a href="../faq.html">FAQs</a></nav></details><details class="reader-toc" open><summary>On this page</summary><nav aria-label="On this page"><a href="#local-prerequisites-and-installation">Local prerequisites and installation</a><a href="#environment-configuration">Environment configuration</a><a href="#database-migrations">Database migrations</a><a href="#web-process">Web process</a><a href="#scheduler-process">Scheduler process</a><a href="#email-test-procedure">Email test procedure</a><a href="#backup-and-restore">Backup and restore</a><a href="#account-recovery-and-offboarding">Account recovery and offboarding</a><a href="#retention-and-limited-anonymization">Retention and limited anonymization</a><a href="#troubleshooting">Troubleshooting</a><a href="#validation-and-operational-limits">Validation and operational limits</a></nav></details><script>if(matchMedia("(max-width: 760px)").matches)document.currentScript.parentElement.querySelectorAll("details").forEach(d=>d.open=false);</script></aside><article class="prose" id="article">
+<h2 id="local-prerequisites-and-installation">Local prerequisites and installation</h2>
+<p>Use Python 3.12, a virtual environment, and a supported operating system. The project uses Flask, SQLAlchemy, SQLite, Flask-Migrate, Flask-Login, Flask-WTF, APScheduler, yagmail, and ReportLab. ReportLab generates PDF documents without requiring a system HTML renderer. A DejaVu Sans system font improves PDF character coverage when available.</p>
+<pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+cp .env.example .env
+flask --app run:create_app db upgrade
+flask --app run:create_app seed-templates
+flask --app run:create_app create-admin --email admin@example.com --name "Administrator"
+flask --app run:create_app run --host 127.0.0.1 --port 5000
+</code></pre>
+<p>On Windows, activate with <code>.venv\Scripts\activate</code> for the web application; use WSL for the full web/scheduler workflow because the scheduler requires POSIX file locking. Use <code>requirements.txt</code> if test and lint tools are unnecessary. The administrator command prompts securely for a password; a securely injected <code>ADMIN_PASSWORD</code> can also supply it for unattended setup. No user account or password is generated automatically.</p>
+<p>Each managed cloud task already has an isolated checkout. Use that checkout for development; a second Git worktree is unnecessary unless specifically requested.</p>
+<h2 id="environment-configuration">Environment configuration</h2>
+<p>Copy <code>.env.example</code> to <code>.env</code> and set values locally. Keep this file out of source control. The application reads environment variables with python-dotenv; actual secrets belong in your hosting platform's secret configuration.</p>
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Variable</th>
+<th scope="col">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APP_ENV</code></td>
+<td><code>development</code> for local use, <code>production</code> for hosted operation.</td>
+</tr>
+<tr>
+<td><code>SECRET_KEY</code></td>
+<td>Stable, unpredictable session/CSRF secret. Production requires at least 32 characters.</td>
+</tr>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td>SQLAlchemy connection URL; default <code>sqlite:///webdev_crm.sqlite3</code> is relative to Flask's instance directory.</td>
+</tr>
+<tr>
+<td><code>BUSINESS_TIMEZONE</code></td>
+<td>IANA display timezone; default <code>Asia/Manila</code>.</td>
+</tr>
+<tr>
+<td><code>DEFAULT_CURRENCY</code></td>
+<td>Default project currency, <code>PHP</code>.</td>
+</tr>
+<tr>
+<td><code>SESSION_COOKIE_SECURE</code></td>
+<td>Use <code>true</code> for HTTPS production, <code>false</code> only for local HTTP development.</td>
+</tr>
+<tr>
+<td><code>EMAIL_TEST_MODE</code></td>
+<td>Defaults to <code>true</code>. Must be <code>false</code> as well as the Email Center test-mode setting before live SMTP is permitted.</td>
+</tr>
+<tr>
+<td><code>SMTP_HOST</code></td>
+<td>SMTP hostname; Gmail-compatible default is <code>smtp.gmail.com</code>.</td>
+</tr>
+<tr>
+<td><code>SMTP_PORT</code></td>
+<td>Default <code>465</code> uses implicit TLS; other supported ports require STARTTLS.</td>
+</tr>
+<tr>
+<td><code>SMTP_USER</code> / <code>SMTP_PASSWORD</code></td>
+<td>SMTP account and provider-issued application credential, supplied privately.</td>
+</tr>
+<tr>
+<td><code>AUTOMATIONS_PAUSED</code></td>
+<td>Pause scheduled automation without deleting records.</td>
+</tr>
+<tr>
+<td><code>RATELIMIT_STORAGE_URI</code></td>
+<td>Default <code>memory://</code> for one local process; use shared supported storage for multiple web processes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Generate a secret without committing it:</p>
+<pre><code class="language-bash">python -c "import secrets; print(secrets.token_hex(32))"
+</code></pre>
+<p>Development creates a private persisted key under the instance directory if a key is absent. Changing a key invalidates existing sessions. Never put client passwords, hosting tokens, SMTP credentials, or real secrets into business notes, generated documents, demo data, or source code.</p>
+<h2 id="database-migrations">Database migrations</h2>
+<p>Initialize or update a database with:</p>
+<pre><code class="language-bash">flask --app run:create_app db upgrade
+flask --app run:create_app db current
+</code></pre>
+<p>When changing models during development, create and inspect a migration:</p>
+<pre><code class="language-bash">flask --app run:create_app db migrate -m "Describe the schema change"
+flask --app run:create_app db upgrade
+</code></pre>
+<p>Review migration code and back up existing data before applying it. <code>init-db</code> is a development convenience, not a replacement for production migrations. SQLite foreign keys are enabled for application connections. Prefer a local disk with reliable file locking; do not share a SQLite file across independent hosts.</p>
+<h2 id="web-process">Web process</h2>
+<p>The Flask development server is appropriate for local use. For a persistent single-host installation, use Waitress behind an HTTPS reverse proxy:</p>
+<pre><code class="language-bash">waitress-serve --listen=127.0.0.1:5000 --call run:create_app
+</code></pre>
+<p>Configure <code>APP_ENV=production</code>, a stable <code>SECRET_KEY</code>, and <code>SESSION_COOKIE_SECURE=true</code>. Terminate HTTPS at the proxy and restrict the application port to the proxy or local machine. Run as a dedicated operating-system user with private permissions on <code>.env</code>, the database, uploads, backups, and logs. Do not enable Flask debugging for shared or production service.</p>
+<p>The application initially supports a single administrator. The role field and server-side authorization deny non-administrator access; creating a viewer row does not establish a supported client portal.</p>
+<h2 id="scheduler-process">Scheduler process</h2>
+<p>Start one dedicated process from the repository root with the same environment and database as the web process:</p>
+<pre><code class="language-bash">python -m scheduler
+</code></pre>
+<p>The scheduler uses persistent database job records and a process lock. Keep it separate from web workers, and run only one instance per database. The web application does not quietly start a second scheduler. Repeated scans use event keys and unique constraints to avoid duplicate generated work. Scheduled actions generate reviewable records; they do not independently approve contracts, verify payments, or deploy websites.</p>
+<p>The scheduler cannot execute while its machine or process is off. For continuous operation, use a service manager to restart it on boot and after failure. Inspect automation settings and execution records after a shutdown; overdue work may be processed on the next scan. Avoid multiple application hosts sharing a scheduler lock or SQLite database.</p>
+<p>A minimal Linux service definition can use the same dedicated account and private environment file as the web service. Replace paths and the service account before installation:</p>
+<pre><code class="language-ini">[Unit]
+Description=Hanami scheduler
+After=network.target
+
+[Service]
+Type=simple
+User=hanami
+WorkingDirectory=/srv/hanami
+EnvironmentFile=/srv/hanami/.env
+ExecStart=/srv/hanami/.venv/bin/python -m scheduler
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<p>Use a separate service whose <code>ExecStart</code> runs Waitress for the web server. Review service-manager behavior, log retention, filesystem permissions, restart handling, and backup jobs in your own deployment.</p>
+<h2 id="email-test-procedure">Email test procedure</h2>
+<ol>
+<li>Keep <code>EMAIL_TEST_MODE=true</code>. Create a draft to an address you control, inspect its recipient and rendered content, approve it, and queue it.</li>
+<li>Run the scheduler and confirm that the Email Center records simulated delivery. Simulation must not be interpreted as real delivery.</li>
+<li>To verify live SMTP, privately configure the account, provider application password, hostname, and TLS port. Gmail accounts typically require an application password or another provider-supported SMTP credential. The application does not provision Google accounts or OAuth credentials.</li>
+<li>Disable test mode both in the environment and the application setting, then restart affected processes. Confirm that the UI reports live mode.</li>
+<li>Create a new harmless message to your own address, explicitly approve it, and queue it. Verify the persisted send outcome and receipt in your mailbox before using client addresses.</li>
+<li>Restore test mode during development. Do not reuse a simulated queue record as evidence that live SMTP works.</li>
+</ol>
+<p>Only approved drafts may be queued. Connection failures receive bounded retry handling; an ambiguous failure after a send attempt is retained for review to reduce duplicate messages. Check the provider's sent/log records before manually retrying an uncertain delivery. No automated test should send actual mail.</p>
+<p>SMTP is unverified until the procedure succeeds with your own credentials. Network restrictions in managed cloud environments may also require allowed destinations for your SMTP host and port. Configure these through the supported environment settings; do not disable TLS or bypass network policy.</p>
+<h2 id="backup-and-restore">Backup and restore</h2>
+<p>Backups contain sensitive client and business data. Store them privately, encrypt off-host copies, and document an appropriate retention schedule. A backup is useful only after a successful restore drill.</p>
+<p>Stop or pause web and scheduler writes while creating an archive so uploads stay consistent with the database snapshot:</p>
+<pre><code class="language-bash">flask --app run:create_app backup --output /private/backups/hanami.zip
+</code></pre>
+<p>For a restore, stop the web process and scheduler first. Verify that the archive came from a trusted source, preserve the current instance, then run:</p>
+<pre><code class="language-bash">flask --app run:create_app restore /private/backups/hanami.zip --yes
+flask --app run:create_app db upgrade
+</code></pre>
+<p>Restore validates the archive and keeps a recovery copy of the existing database. Keep configuration and <code>SECRET_KEY</code> backed up separately using your secrets-management process; do not assume they are included with business data. Start the application and scheduler, sign in, verify representative clients, invoice balances, document downloads, and pending queue states. Restoring old queue state can reintroduce pending work, so review uncertain or previously delivered emails before resuming live sends.</p>
+<p>For a privacy-aware business export:</p>
+<pre><code class="language-bash">flask --app run:create_app export-data --output /private/exports/hanami.json
+</code></pre>
+<p>Exports exclude user password hashes and secret settings, but still contain personal and commercial data. They are not a substitute for a complete database and uploaded-file backup.</p>
+<h2 id="account-recovery-and-offboarding">Account recovery and offboarding</h2>
+<p>Use <code>flask --app run:create_app reset-password --email EMAIL</code> to securely set a new password. The command invalidates prior sessions on their next request. Use <code>flask --app run:create_app set-user-active --email EMAIL --inactive</code> to remove access; <code>--active</code> reactivates an account. The last active administrator cannot be disabled. Audit these privileged operations and restrict access to the host terminal.</p>
+<p>Every active administrator has full access to business records. Individual accounts provide attribution, but this release has no project-specific permissions or supported non-administrator portal.</p>
+<h2 id="retention-and-limited-anonymization">Retention and limited anonymization</h2>
+<p><code>flask --app run:create_app anonymize-client CLIENT_ID --yes</code> clears contact/profile details from an archived client, related contacts, and converted leads after the configured retention age. <code>retention_days</code> defaults to 365 and cannot be below 30. Active projects and outstanding invoices block the command. The age is checked against the profile's last update; review the correct numeric client ID before running it.</p>
+<p>Historical invoices, approvals, documents, email, logs, and backups remain intentionally preserved. This is a limited contact anonymization workflow, not complete legal erasure. Review the wider records and retention obligations separately; restrict who can run this irreversible operator command.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Symptom</th>
+<th scope="col">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login form expires</td>
+<td>Reload it and retry. Confirm that all processes share the same stable session key and system time.</td>
+</tr>
+<tr>
+<td>SQLite reports a missing table</td>
+<td>Run <code>flask --app run:create_app db upgrade</code> with the same environment and database URL as the web server.</td>
+</tr>
+<tr>
+<td>SQLite reports a locked database</td>
+<td>Check for long writes, duplicate scheduler processes, disk health, and unsupported network filesystems. Keep transactions short.</td>
+</tr>
+<tr>
+<td>A stage will not complete</td>
+<td>Read its blocker list. Check current approvals, required evidence, executed contract, verified payments, and QA records.</td>
+</tr>
+<tr>
+<td>Payment exists but balance remains</td>
+<td>Verify the payment using independent evidence. Recording alone is intentionally insufficient.</td>
+</tr>
+<tr>
+<td>Email remains queued</td>
+<td>Confirm that the scheduler is running, automations are enabled, and the draft has been approved.</td>
+</tr>
+<tr>
+<td>Email is simulated</td>
+<td>Check both environment and application test-mode settings. Simulation does not contact SMTP.</td>
+</tr>
+<tr>
+<td>SMTP fails</td>
+<td>Check provider credentials, TLS port, network rules, and the persisted failure record. Never disable TLS verification.</td>
+</tr>
+<tr>
+<td>Upload rejected</td>
+<td>Use a permitted, nonempty PDF, PNG, JPEG, UTF-8 TXT/Markdown/CSV file within the 10 MB limit. An extension alone is insufficient.</td>
+</tr>
+<tr>
+<td>PDF characters are missing</td>
+<td>Install an appropriate Unicode font such as DejaVu Sans and regenerate the export.</td>
+</tr>
+<tr>
+<td>Production refuses startup</td>
+<td>Configure a stable <code>SECRET_KEY</code> of at least 32 random characters.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="validation-and-operational-limits">Validation and operational limits</h2>
+<p>Run <code>pytest -q</code> for backend, workflow, finance, email, security, and delivery tests. Tests use isolated databases and simulated or mocked SMTP. Run <code>ruff check app tests scheduler run.py</code> for static checks. A useful deployment smoke test covers sign-in, one lead, a generated document PDF, authenticated file download, a test-mode email, and backup/restore into a separate instance.</p>
+<p>The CRM stores external acceptance evidence rather than collecting electronic signatures, records deployments rather than executing them, and records verified payments rather than processing transactions. Upload checks do not replace malware scanning. Local development rate-limit storage is per-process; configure shared storage before scaling web workers. Monitoring, offsite encryption, malware scanning, TLS hosting, and reliable service supervision are infrastructure responsibilities. No production SMTP account, domain, payment gateway, or hosting deployment is preconfigured.</p><div class="reader-next"><span>Keep your next step close.</span><a href="../documentation.html">Back to the documentation library →</a></div></article></div>
+</main>
+<footer class="site-footer wrap"><div class="footer-top"><div><a aria-label="Hanami CRM home" class="brand" href="../index.html"><img alt="" aria-hidden="true" class="brand-mark" height="1254" src="../assets/brand/hanami-mark.png" width="1254"/>hanami <span class="brand-tag">CRM</span></a><p>A clearer way through<br/>the business of building websites.</p></div><nav aria-label="Footer navigation"><div><span class="mono">WORKSPACE</span><a href="../requirements.html">Features &amp; requirements</a><a href="../installation.html">Installation</a><a href="https://github.com/Khaiyen-Salaria/Hanami">GitHub</a></div><div><span class="mono">GOOD TO KNOW</span><a href="../documentation.html">Documentation</a><a href="../faq.html">FAQs</a><a href="license.html">MIT License</a></div></nav></div><div class="footer-bottom"><span>Made by <a href="https://khaiyen-salaria.github.io/khaiyensalaria.github.iov2/">Khaiyen Salaria ↗</a></span><span>Clear, fluid, and alive.</span><a href="#main">Back to top ↑</a></div></footer>
+<span class="sr-only" id="doc-copy-status" role="status"></span>
+</body></html>

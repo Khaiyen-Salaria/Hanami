@@ -1,0 +1,225 @@
+{
+  "audits": [
+    {
+      "page": "404.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "documentation.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "faq.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "index.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "installation.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/architecture.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/first-run.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/license.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/operations.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/readme.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/specification.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/user-guide.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/validation.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "requirements.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "404.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "documentation.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "faq.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "index.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "installation.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/architecture.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/first-run.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/license.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/operations.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/readme.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/specification.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/user-guide.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/validation.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "requirements.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "date": "2026-12-26",
+  "revision": "Launch preparation, full-width navigation, and motion throughout the site",
+  "browser_checks": {
+    "page_theme_width_combinations": 168,
+    "command": "python website/tools/check_browser.py",
+    "result": "passed",
+    "coverage": [
+      "all 14 pages, light/dark, widths 320/390/760/761/1103/1440",
+      "sticky full-width header",
+      "mobile menu: Escape, focus exit, anchor navigation, breakpoint focus, short-screen scroll",
+      "ambient motion, pointer response, pause persistence, reduced motion",
+      "documentation search and installation selector",
+      "public-only stage, nested 404, no-JavaScript navigation and all six installation paths"
+    ]
+  },
+  "final_motion_accessibility_checks": {
+    "result": "passed",
+    "pages": [
+      "index.html",
+      "documentation.html"
+    ],
+    "states": [
+      "running",
+      "paused",
+      "reduce"
+    ],
+    "checks": "WCAG 2 A/AA, 2.1 AA and explicit visible-label/name matching; zero reported violations"
+  },
+  "production_package": {
+    "files": 68,
+    "archive": "website/dist/hanami-website.zip",
+    "verified": "Every archived file matches the staged directory byte for byte; archive integrity check passed."
+  },
+  "lighthouse": {
+    "preset": "mobile",
+    "version": "13.9.1",
+    "scores": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "metrics": {
+      "first-contentful-paint": 1353.6437,
+      "largest-contentful-paint": 1353.6437,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 141.0890750000001
+    },
+    "visible_label_name_match": 1,
+    "scope": "Local simulated Chromium run on the staged site. Not field data."
+  },
+  "publication": "Not published. GitHub API reported has_pages=false and intended public URL returned 404 during preparation."
+}

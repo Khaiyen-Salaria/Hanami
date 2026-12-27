@@ -1,0 +1,1832 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Original Project Specification | Hanami CRM</title>
+<meta name="description" content="The original development specification, preserved as historical reference. It describes intent; current guides describe the application you install.">
+<meta name="robots" content="noindex, follow">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f7fb">
+<link rel="canonical" href="https://khaiyen-salaria.github.io/Hanami/learn/specification.html">
+<link rel="icon" href="../assets/brand/hanami-mark.png" type="image/png">
+<link rel="preload" href="../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/hanami-flow-medium.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hanami CRM">
+<meta property="og:title" content="Original Project Specification | Hanami CRM">
+<meta property="og:description" content="The original development specification, preserved as historical reference. It describes intent; current guides describe the application you install."><meta property="og:url" content="https://khaiyen-salaria.github.io/Hanami/learn/specification.html">
+<meta property="og:image" content="https://khaiyen-salaria.github.io/Hanami/assets/social-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hanami CRM. Your freelance business, in full bloom.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Original Project Specification | Hanami CRM">
+<meta name="twitter:description" content="The original development specification, preserved as historical reference. It describes intent; current guides describe the application you install."><meta name="twitter:image" content="https://khaiyen-salaria.github.io/Hanami/assets/social-preview.png">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../effects.css">
+<script src="../theme.js"></script><script src="../script.js" defer></script><script src="../docs.js" defer></script><script src="../effects.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://khaiyen-salaria.github.io/Hanami/learn/specification.html#webpage", "url": "https://khaiyen-salaria.github.io/Hanami/learn/specification.html", "name": "Original Project Specification | Hanami CRM", "description": "The original development specification, preserved as historical reference. It describes intent; current guides describe the application you install.", "inLanguage": "en", "isPartOf": {"@id": "https://khaiyen-salaria.github.io/Hanami/#website"}, "about": {"@id": "https://khaiyen-salaria.github.io/Hanami/#software"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hanami CRM", "item": "https://khaiyen-salaria.github.io/Hanami/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://khaiyen-salaria.github.io/Hanami/documentation.html"}, {"@type": "ListItem", "position": 3, "name": "Where the project began", "item": "https://khaiyen-salaria.github.io/Hanami/learn/specification.html"}]}]}</script>
+</head><body class="docs-page" data-site-root="../">
+<div class="reading-progress" aria-hidden="true"></div>
+<svg aria-hidden="true" class="svg-definitions" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></symbol>
+<symbol id="external" viewbox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></symbol>
+<symbol id="github" viewbox="0 0 24 24"><path d="M9 19c-4 1-4-2-5-2m10 5v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4s-1.2-.4-4.1 1.5a14 14 0 0 0-7.5 0C3.7-.2 2.5.2 2.5.2a5.3 5.3 0 0 0-.1 4 5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3a3.4 3.4 0 0 0-1 2.6V22" transform="translate(2 1) scale(.88)"></path></symbol>
+<symbol id="people" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-17a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v3"></path></symbol>
+<symbol id="board" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="M9 3v18m6-18v18M6 7v4m6-4v7m6-7v10"></path></symbol>
+<symbol id="document" viewbox="0 0 24 24"><path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8m-8 4h5"></path></symbol>
+<symbol id="check" viewbox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+<symbol id="server" viewbox="0 0 24 24"><rect height="7" rx="2" width="18" x="3" y="3"></rect><rect height="7" rx="2" width="18" x="3" y="14"></rect><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5m-5 11h5"></path></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner wrap">
+<a aria-label="Hanami CRM home" class="brand" href="../index.html"><img alt="" aria-hidden="true" class="brand-mark" height="1254" src="../assets/brand/hanami-mark.png" width="1254"/>hanami <span class="brand-tag">CRM</span></a>
+<nav aria-label="Main navigation" id="main-nav"><a href="../requirements.html">Features</a><a aria-current="page" href="../documentation.html">Docs</a><a href="../faq.html">FAQs</a><a class="nav-install" href="../installation.html">Get Hanami ↗</a></nav>
+<div class="nav-actions"><button aria-pressed="false" class="icon-button motion-toggle nav-motion" hidden="" type="button"><span aria-hidden="true" class="motion-symbol">Ⅱ</span><span class="motion-label sr-only">Pause motion</span></button><button aria-label="Switch to dark mode" class="icon-button theme-toggle" hidden="" type="button"><svg aria-hidden="true" class="icon moon" viewbox="0 0 24 24"><path d="M20 13a8 8 0 0 1-9-9 8.5 8.5 0 1 0 9 9Z"></path></svg><svg aria-hidden="true" class="icon sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg></button><a class="button button-small button-primary" href="../installation.html">Get Hanami<span aria-hidden="true">↗</span></a><button aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation" class="icon-button menu-toggle" hidden="" type="button"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path class="menu-open-icon" d="M4 8h16M4 16h16"></path><path class="menu-close-icon" d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+</div>
+</header>
+<main id="main" class="wrap">
+<header class="doc-hero">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Hanami</a><span aria-hidden="true">/</span><a href="../documentation.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Original specification</span></nav>
+<p class="eyebrow">Original specification</p><h1>Where the project began</h1><p class="doc-intro">The original development specification, preserved as historical reference. It describes intent; current guides describe the application you install.</p>
+<div class="doc-actions"><a class="button button-secondary button-small" href="../assets/documents/specification.md" download>Download Markdown ↓</a><a class="inline-link" href="https://github.com/Khaiyen-Salaria/Hanami/blob/main/docs/requirements.md">View source on GitHub ↗</a></div>
+</header>
+<div class="reading-layout"><aside class="reader-sidebar"><details class="reader-menu" open><summary>Explore the docs</summary><nav aria-label="Documentation"><a href="../documentation.html">Documentation home</a><a href="../requirements.html">Features & requirements</a><a href="../installation.html">Install Hanami</a><a href="first-run.html">Your first workspace</a><a href="readme.html">README</a><a href="user-guide.html">User guide</a><a href="operations.html">Deployment & operations</a><a href="architecture.html">Architecture</a><a href="validation.html">Validation record</a><a href="../faq.html">FAQs</a></nav></details><details class="reader-toc" open><summary>On this page</summary><nav aria-label="On this page"><a href="#webdev-crm-complete-website-development-client-lifecycle-management-system">WebDev CRM — Complete Website Development Client Lifecycle Management System</a><a href="#1-role-and-objective">1. ROLE AND OBJECTIVE</a><a href="#2-required-technology-stack">2. REQUIRED TECHNOLOGY STACK</a><a href="#3-complete-client-lifecycle">3. COMPLETE CLIENT LIFECYCLE</a><a href="#4-module-1-client-acquisition">4. MODULE 1 — CLIENT ACQUISITION</a><a href="#5-module-2-initial-inquiry">5. MODULE 2 — INITIAL INQUIRY</a><a href="#6-module-3-discovery-and-consultation">6. MODULE 3 — DISCOVERY AND CONSULTATION</a><a href="#7-module-4-scope-and-project-planning">7. MODULE 4 — SCOPE AND PROJECT PLANNING</a><a href="#8-module-5-proposal-and-quotation">8. MODULE 5 — PROPOSAL AND QUOTATION</a><a href="#9-module-6-contract-and-deposit">9. MODULE 6 — CONTRACT AND DEPOSIT</a><a href="#10-module-7-client-onboarding">10. MODULE 7 — CLIENT ONBOARDING</a><a href="#11-module-8-website-design-and-approval">11. MODULE 8 — WEBSITE DESIGN AND APPROVAL</a><a href="#12-module-9-website-development">12. MODULE 9 — WEBSITE DEVELOPMENT</a><a href="#13-module-10-testing-and-revisions">13. MODULE 10 — TESTING AND REVISIONS</a><a href="#14-module-11-final-acceptance-and-payment">14. MODULE 11 — FINAL ACCEPTANCE AND PAYMENT</a><a href="#15-module-12-deployment-and-launch">15. MODULE 12 — DEPLOYMENT AND LAUNCH</a><a href="#16-module-13-handover-and-training">16. MODULE 13 — HANDOVER AND TRAINING</a><a href="#17-module-14-maintenance-and-support">17. MODULE 14 — MAINTENANCE AND SUPPORT</a><a href="#18-central-client-management-module">18. CENTRAL CLIENT MANAGEMENT MODULE</a><a href="#19-email-automation-system">19. EMAIL AUTOMATION SYSTEM</a><a href="#20-document-template-engine">20. DOCUMENT TEMPLATE ENGINE</a><a href="#21-financial-management">21. FINANCIAL MANAGEMENT</a><a href="#22-tasks-calendar-and-reminders">22. TASKS, CALENDAR, AND REMINDERS</a><a href="#23-dashboards-and-analytics">23. DASHBOARDS AND ANALYTICS</a><a href="#24-user-interface-and-user-experience">24. USER INTERFACE AND USER EXPERIENCE</a><a href="#25-database-design">25. DATABASE DESIGN</a><a href="#26-automation-engine">26. AUTOMATION ENGINE</a><a href="#27-security-requirements">27. SECURITY REQUIREMENTS</a><a href="#28-proposed-project-structure">28. PROPOSED PROJECT STRUCTURE</a><a href="#29-required-page-routes">29. REQUIRED PAGE ROUTES</a><a href="#30-implementation-roadmap">30. IMPLEMENTATION ROADMAP</a><a href="#31-testing-requirements">31. TESTING REQUIREMENTS</a><a href="#32-demonstration-data">32. DEMONSTRATION DATA</a><a href="#33-documentation">33. DOCUMENTATION</a><a href="#34-development-output-requirements">34. DEVELOPMENT OUTPUT REQUIREMENTS</a><a href="#35-final-acceptance-criteria">35. FINAL ACCEPTANCE CRITERIA</a></nav></details><script>if(matchMedia("(max-width: 760px)").matches)document.currentScript.parentElement.querySelectorAll("details").forEach(d=>d.open=false);</script></aside><article class="prose" id="article"><div class="callout callout-peach"><strong>Historical specification · not a current feature list</strong><p>This is the original development brief, including aspirations and implementation instructions. It does not establish that a feature exists in the released application. Start with <a href="../requirements.html">current features and requirements</a>, the <a href="user-guide.html">user guide</a>, and the <a href="validation.html">validation record</a>.</p></div>
+<h2 id="webdev-crm-complete-website-development-client-lifecycle-management-system">WebDev CRM — Complete Website Development Client Lifecycle Management System</h2>
+<h2 id="1-role-and-objective">1. ROLE AND OBJECTIVE</h2>
+<p>Act as a senior full-stack software engineer, software architect, UI/UX designer, database designer, quality assurance engineer, and business workflow automation specialist.</p>
+<p>Your task is to develop a complete, modular, maintainable, and secure <strong>Website Development Client Management System</strong>, hereafter referred to as <strong>WebDev CRM</strong>.</p>
+<p>This application will be used by a freelance website developer or small website development agency to manage clients throughout their entire lifecycle, from discovering a potential client to delivering the finished website, collecting payments, and maintaining a long-term professional relationship.</p>
+<p>The application must automate as many repetitive administrative tasks as reasonably possible without removing essential human supervision, contractual approval, financial verification, or security checks.</p>
+<p>The system must operate as a locally hosted Flask web application accessible through a modern browser.</p>
+<p>Use a clean, modern, responsive interface with comprehensive dashboards, forms, tables, visual reports, timelines, calendars, document previews, and workflow controls.</p>
+<p>The final result must be an operational business management application, not merely a collection of disconnected forms.</p>
+<hr/>
+<h2 id="2-required-technology-stack">2. REQUIRED TECHNOLOGY STACK</h2>
+<p>Use the following technologies.</p>
+<h3 id="backend">Backend</h3>
+<ul>
+<li>Python 3.12 or a compatible supported Python version</li>
+<li>Flask</li>
+<li>Flask-SQLAlchemy</li>
+<li>Flask-Migrate</li>
+<li>Flask-Login</li>
+<li>Flask-WTF for form validation and CSRF protection</li>
+<li>Werkzeug password hashing</li>
+<li>SQLite database</li>
+<li>yagmail for Gmail-compatible SMTP email sending</li>
+<li>APScheduler for local scheduled automation</li>
+<li>Jinja2 template rendering</li>
+<li>WeasyPrint or another suitable PDF generation library</li>
+<li>python-dotenv for environment variables</li>
+</ul>
+<h3 id="frontend">Frontend</h3>
+<ul>
+<li>HTML5</li>
+<li>CSS3</li>
+<li>Vanilla JavaScript (ES6+)</li>
+<li>Fetch API for asynchronous requests</li>
+<li>Chart.js for charts and analytics</li>
+<li>FullCalendar or a comparable calendar library for project scheduling</li>
+<li>Responsive layouts with CSS Grid and Flexbox</li>
+<li>Lucide icons or an equivalent consistent icon set</li>
+</ul>
+<h3 id="architecture-rules">Architecture rules</h3>
+<ol>
+<li>Flask must control backend business logic and serve the GUI.</li>
+<li>SQLite must store persistent business data.</li>
+<li>Use SQLAlchemy ORM models instead of manually building SQL strings throughout the application.</li>
+<li>Organize the project using Flask Blueprints.</li>
+<li>Use Jinja2 templates for reusable page layouts.</li>
+<li>Use modular CSS and JavaScript files.</li>
+<li>Avoid unnecessary frontend frameworks.</li>
+<li>Protect administrative endpoints with authentication and authorization.</li>
+<li>Do not hardcode email credentials, secret keys, or other confidential information.</li>
+<li>Design the database and application services so that SQLite can eventually be replaced with PostgreSQL.</li>
+<li>Store dates internally in UTC and display them using the configured business timezone, defaulting to Asia/Manila.</li>
+<li>Use Decimal values for financial calculations rather than floating-point arithmetic.</li>
+<li>Implement SQLite foreign keys, migrations, transaction management, and appropriate indexes.</li>
+<li>Use a persistent scheduler that avoids duplicate task execution and records job status.</li>
+<li>Support a single-administrator deployment initially, with data structures that allow future team accounts.</li>
+</ol>
+<hr/>
+<h2 id="3-complete-client-lifecycle">3. COMPLETE CLIENT LIFECYCLE</h2>
+<p>Implement the following 14 stages as an integrated project workflow:</p>
+<ol>
+<li>Client Acquisition</li>
+<li>Initial Inquiry</li>
+<li>Discovery and Consultation</li>
+<li>Project Scope and Planning</li>
+<li>Proposal and Quotation</li>
+<li>Contract and Deposit</li>
+<li>Client Onboarding</li>
+<li>Website Design and Approval</li>
+<li>Website Development</li>
+<li>Testing and Revisions</li>
+<li>Final Acceptance and Payment</li>
+<li>Deployment and Launch</li>
+<li>Website Handover and Training</li>
+<li>Maintenance and Support</li>
+</ol>
+<p>Each stage must have:</p>
+<ul>
+<li>A dedicated interface.</li>
+<li>Its own checklist.</li>
+<li>Required and optional fields.</li>
+<li>Relevant document templates.</li>
+<li>Email templates.</li>
+<li>Automation triggers.</li>
+<li>Tasks and reminders.</li>
+<li>Progress indicators.</li>
+<li>Submission validation.</li>
+<li>Approval requirements.</li>
+<li>Activity history.</li>
+<li>Associated files and notes.</li>
+<li>Defined completion conditions.</li>
+<li>The ability to return to an earlier stage when necessary.</li>
+<li>Clear separation between draft, submitted, approved, rejected, and completed statuses.</li>
+</ul>
+<p>Do not assume the project can only move forward in a straight line.</p>
+<p>Projects may pause, require revisions, be canceled, or return to earlier stages.</p>
+<p>Important milestones must require deliberate user or client confirmation.</p>
+<hr/>
+<h2 id="4-module-1-client-acquisition">4. MODULE 1 — CLIENT ACQUISITION</h2>
+<p>Develop a lead management interface.</p>
+<p>A lead represents a potential client who has not yet become a confirmed paying customer.</p>
+<h3 id="features">Features</h3>
+<p>Create and manage leads with the following information:</p>
+<ul>
+<li>Lead ID</li>
+<li>Contact person</li>
+<li>Business name</li>
+<li>Email address</li>
+<li>Phone number</li>
+<li>Website, if existing</li>
+<li>Business industry</li>
+<li>Business location</li>
+<li>Lead source</li>
+<li>Requested service</li>
+<li>Estimated budget</li>
+<li>Desired project date</li>
+<li>Notes</li>
+<li>Lead status</li>
+<li>Date created</li>
+<li>Date last contacted</li>
+<li>Next follow-up date</li>
+</ul>
+<h3 id="lead-statuses">Lead statuses</h3>
+<ul>
+<li>New</li>
+<li>Contacted</li>
+<li>Awaiting Response</li>
+<li>Qualified</li>
+<li>Consultation Scheduled</li>
+<li>Proposal Requested</li>
+<li>Converted</li>
+<li>Lost</li>
+<li>Archived</li>
+</ul>
+<h3 id="lead-management-dashboard">Lead management dashboard</h3>
+<p>Include:</p>
+<ul>
+<li>Total active leads</li>
+<li>New leads this month</li>
+<li>Qualified leads</li>
+<li>Converted leads</li>
+<li>Conversion rate</li>
+<li>Leads requiring follow-up</li>
+<li>Lead source breakdown</li>
+<li>Lead pipeline visualization</li>
+</ul>
+<h3 id="automations">Automations</h3>
+<p>When a lead is created:</p>
+<ol>
+<li>Generate a unique lead identifier.</li>
+<li>Create an activity record.</li>
+<li>Schedule an internal qualification task.</li>
+<li>Prepare an initial introduction email using a template.</li>
+<li>Allow the administrator to review and approve the email before sending.</li>
+</ol>
+<p>If a lead is awaiting a response, generate a follow-up suggestion according to configurable business rules.</p>
+<p>Do not automatically send repeated sales messages without the required consent or lawful basis.</p>
+<p>Provide manual email sending as the default behavior.</p>
+<h3 id="templates">Templates</h3>
+<p>Create:</p>
+<ul>
+<li>Initial introduction email</li>
+<li>First inquiry response</li>
+<li>Follow-up email</li>
+<li>Consultation invitation</li>
+<li>Qualification checklist</li>
+<li>Lead rejection or polite decline message</li>
+</ul>
+<h3 id="completion-conditions">Completion conditions</h3>
+<p>A lead may be converted into a client only after the administrator confirms the conversion.</p>
+<p>Automatically preserve the lead's information and communication history.</p>
+<hr/>
+<h2 id="5-module-2-initial-inquiry">5. MODULE 2 — INITIAL INQUIRY</h2>
+<p>Develop an inquiry management interface.</p>
+<h3 id="features_1">Features</h3>
+<p>Allow inquiries to be created manually or imported through supported mechanisms.</p>
+<p>The system must support:</p>
+<ul>
+<li>Inquiry reference number</li>
+<li>Associated lead or client</li>
+<li>Inquiry date</li>
+<li>Requested website type</li>
+<li>Business description</li>
+<li>Expected features</li>
+<li>Existing website</li>
+<li>Budget range</li>
+<li>Desired launch date</li>
+<li>Preferred communication method</li>
+<li>Additional notes</li>
+<li>Inquiry status</li>
+</ul>
+<h3 id="inquiry-questionnaire">Inquiry questionnaire</h3>
+<p>Generate a reusable questionnaire asking:</p>
+<ol>
+<li>What is your business name?</li>
+<li>What products or services do you offer?</li>
+<li>What is the main purpose of your website?</li>
+<li>Who is your target audience?</li>
+<li>Do you already have a website?</li>
+<li>What pages would you like?</li>
+<li>What features are necessary?</li>
+<li>Do customers need accounts?</li>
+<li>Do you need online payments?</li>
+<li>Do you need appointment scheduling?</li>
+<li>Do you have a brand identity?</li>
+<li>Do you own a domain?</li>
+<li>Do you already have hosting?</li>
+<li>What is your target budget?</li>
+<li>When would you like the project completed?</li>
+</ol>
+<h3 id="automations_1">Automations</h3>
+<ul>
+<li>Generate an inquiry acknowledgment email.</li>
+<li>Create an inquiry checklist.</li>
+<li>Create missing-information tasks.</li>
+<li>Identify unanswered questionnaire fields.</li>
+<li>Suggest the next workflow stage.</li>
+<li>Prepare a discovery meeting invitation.</li>
+</ul>
+<p>Do not automatically promise a project price or delivery deadline.</p>
+<h3 id="templates_1">Templates</h3>
+<ul>
+<li>Inquiry acknowledgment</li>
+<li>Requirements questionnaire</li>
+<li>Missing information request</li>
+<li>Discovery meeting invitation</li>
+</ul>
+<h3 id="completion-conditions_1">Completion conditions</h3>
+<p>The initial inquiry stage is complete when the required information is recorded and the developer approves proceeding to discovery.</p>
+<hr/>
+<h2 id="6-module-3-discovery-and-consultation">6. MODULE 3 — DISCOVERY AND CONSULTATION</h2>
+<p>Develop a discovery workspace for understanding the client's business and website requirements.</p>
+<h3 id="features_2">Features</h3>
+<p>Record:</p>
+<ul>
+<li>Client business objectives</li>
+<li>Customer demographics</li>
+<li>Business problems</li>
+<li>Existing workflows</li>
+<li>Desired website functionality</li>
+<li>Design preferences</li>
+<li>Competitor references</li>
+<li>Content requirements</li>
+<li>Required integrations</li>
+<li>Security and privacy requirements</li>
+<li>Maintenance expectations</li>
+<li>Budget constraints</li>
+<li>Deadline constraints</li>
+<li>Known technical limitations</li>
+</ul>
+<h3 id="discovery-notes">Discovery notes</h3>
+<p>Allow developers to:</p>
+<ul>
+<li>Create meeting notes.</li>
+<li>Record important decisions.</li>
+<li>Upload reference documents.</li>
+<li>Attach website screenshots.</li>
+<li>Create follow-up tasks.</li>
+<li>Assign action owners.</li>
+<li>Record due dates.</li>
+<li>Mark unresolved questions.</li>
+</ul>
+<h3 id="automations_2">Automations</h3>
+<p>After the consultation:</p>
+<ol>
+<li>Generate a structured discovery summary.</li>
+<li>Identify missing requirements.</li>
+<li>Generate a follow-up email draft.</li>
+<li>Produce a preliminary project requirements document.</li>
+<li>Prepare a scope-planning checklist.</li>
+</ol>
+<h3 id="templates_2">Templates</h3>
+<ul>
+<li>Discovery questionnaire</li>
+<li>Meeting agenda</li>
+<li>Meeting notes</li>
+<li>Discovery summary</li>
+<li>Requirements specification</li>
+<li>Missing requirements email</li>
+</ul>
+<h3 id="completion-conditions_2">Completion conditions</h3>
+<p>Require an administrator-reviewed requirements summary before proceeding.</p>
+<hr/>
+<h2 id="7-module-4-scope-and-project-planning">7. MODULE 4 — SCOPE AND PROJECT PLANNING</h2>
+<p>Develop a Scope of Work management system.</p>
+<h3 id="features_3">Features</h3>
+<p>Each project must contain:</p>
+<ul>
+<li>Project title</li>
+<li>Project description</li>
+<li>Business objectives</li>
+<li>Included pages</li>
+<li>Included features</li>
+<li>Excluded features</li>
+<li>Deliverables</li>
+<li>Client responsibilities</li>
+<li>Technical requirements</li>
+<li>Design requirements</li>
+<li>Integration requirements</li>
+<li>Content requirements</li>
+<li>Project assumptions</li>
+<li>Constraints</li>
+<li>Dependencies</li>
+<li>Estimated work hours</li>
+<li>Proposed milestones</li>
+<li>Revision allowance</li>
+<li>Acceptance criteria</li>
+</ul>
+<h3 id="scope-builder">Scope builder</h3>
+<p>Provide a structured interface where the developer can add pages and features.</p>
+<p>Each feature must support:</p>
+<ul>
+<li>Feature name</li>
+<li>Description</li>
+<li>Estimated development hours</li>
+<li>Complexity</li>
+<li>Priority</li>
+<li>Dependencies</li>
+<li>Acceptance criteria</li>
+<li>Included or excluded status</li>
+</ul>
+<h3 id="project-planning">Project planning</h3>
+<p>Generate a preliminary project schedule based on manually supplied estimates.</p>
+<p>Allow the administrator to override all automatically suggested values.</p>
+<p>Support milestones such as:</p>
+<ul>
+<li>Requirements approved</li>
+<li>Proposal accepted</li>
+<li>Initial payment received</li>
+<li>Assets received</li>
+<li>Design approved</li>
+<li>Development complete</li>
+<li>Testing complete</li>
+<li>Final acceptance received</li>
+<li>Final payment received</li>
+<li>Website launched</li>
+<li>Handover completed</li>
+</ul>
+<h3 id="automations_3">Automations</h3>
+<ul>
+<li>Generate scope documents.</li>
+<li>Suggest a development timeline.</li>
+<li>Calculate estimated total development hours.</li>
+<li>Create project milestones.</li>
+<li>Detect missing scope details.</li>
+<li>Identify conflicting dependencies.</li>
+<li>Warn about unrealistic schedules.</li>
+<li>Prepare the proposal generation stage.</li>
+</ul>
+<h3 id="templates_3">Templates</h3>
+<ul>
+<li>Scope of Work</li>
+<li>Feature specification</li>
+<li>Project timeline</li>
+<li>Milestone plan</li>
+<li>Technical requirements</li>
+<li>Client responsibilities</li>
+<li>Change request</li>
+</ul>
+<h3 id="completion-conditions_3">Completion conditions</h3>
+<p>The scope must be explicitly approved before being marked as finalized.</p>
+<p>Store approved versions and maintain their revision histories.</p>
+<hr/>
+<h2 id="8-module-5-proposal-and-quotation">8. MODULE 5 — PROPOSAL AND QUOTATION</h2>
+<p>Develop a proposal builder and project pricing system.</p>
+<h3 id="features_4">Features</h3>
+<p>Create quotations using:</p>
+<ul>
+<li>Project components</li>
+<li>Estimated work hours</li>
+<li>Hourly rates</li>
+<li>Fixed fees</li>
+<li>Additional expenses</li>
+<li>Discounts</li>
+<li>Applicable taxes</li>
+<li>Contingency amounts</li>
+<li>Recurring expenses</li>
+<li>Total proposed price</li>
+</ul>
+<p>Use Decimal arithmetic to prevent financial rounding errors.</p>
+<h3 id="pricing-calculator">Pricing calculator</h3>
+<p>Support the formula:</p>
+<p>Project Price = Labor + Direct Expenses + Contingency + Applicable Taxes - Discounts</p>
+<p>Allow fixed-price quotations when the developer does not want to charge hourly.</p>
+<h3 id="proposal-builder">Proposal builder</h3>
+<p>Automatically populate:</p>
+<ul>
+<li>Client information</li>
+<li>Project overview</li>
+<li>Business objectives</li>
+<li>Proposed solution</li>
+<li>Deliverables</li>
+<li>Included features</li>
+<li>Exclusions</li>
+<li>Timeline</li>
+<li>Pricing</li>
+<li>Payment schedule</li>
+<li>Revision policy</li>
+<li>Assumptions</li>
+<li>Expiration date</li>
+<li>Acceptance instructions</li>
+</ul>
+<h3 id="features_5">Features</h3>
+<ul>
+<li>Proposal preview</li>
+<li>PDF generation</li>
+<li>Proposal version history</li>
+<li>Draft and approved statuses</li>
+<li>Manual price adjustments</li>
+<li>Proposal expiration tracking</li>
+<li>Quotation comparison</li>
+<li>Client-facing proposal export</li>
+</ul>
+<h3 id="automations_4">Automations</h3>
+<ul>
+<li>Populate a proposal from the approved scope.</li>
+<li>Calculate estimated totals.</li>
+<li>Draft the proposal email.</li>
+<li>Track whether the proposal was sent.</li>
+<li>Schedule follow-up reminders.</li>
+<li>Generate revised proposal versions when pricing changes.</li>
+</ul>
+<p>Never mark a proposal accepted merely because an email was sent.</p>
+<h3 id="templates_4">Templates</h3>
+<ul>
+<li>Website development proposal</li>
+<li>Formal quotation</li>
+<li>Revised quotation</li>
+<li>Proposal submission email</li>
+<li>Proposal follow-up email</li>
+<li>Proposal acceptance confirmation</li>
+</ul>
+<h3 id="completion-conditions_4">Completion conditions</h3>
+<p>Require recorded client acceptance and administrator confirmation.</p>
+<hr/>
+<h2 id="9-module-6-contract-and-deposit">9. MODULE 6 — CONTRACT AND DEPOSIT</h2>
+<p>Develop a contract and payment initiation workspace.</p>
+<h3 id="contract-generation">Contract generation</h3>
+<p>Support customizable contract templates containing:</p>
+<ul>
+<li>Parties</li>
+<li>Project scope</li>
+<li>Deliverables</li>
+<li>Schedule</li>
+<li>Payment terms</li>
+<li>Revision policy</li>
+<li>Change request policy</li>
+<li>Intellectual property provisions</li>
+<li>Confidentiality</li>
+<li>Cancellation</li>
+<li>Termination</li>
+<li>Warranty</li>
+<li>Maintenance exclusions</li>
+<li>Dispute handling</li>
+<li>Signature fields</li>
+</ul>
+<p>Clearly mark generated contracts as drafts requiring professional review.</p>
+<p>Do not represent generated legal text as guaranteed legally valid.</p>
+<h3 id="payment-management">Payment management</h3>
+<p>Allow administrators to create payment schedules:</p>
+<ul>
+<li>Full upfront payment</li>
+<li>50/50</li>
+<li>40/30/30</li>
+<li>Custom milestone payments</li>
+</ul>
+<h3 id="invoice-information">Invoice information</h3>
+<p>Each invoice must include:</p>
+<ul>
+<li>Invoice number</li>
+<li>Client information</li>
+<li>Project information</li>
+<li>Invoice date</li>
+<li>Due date</li>
+<li>Line items</li>
+<li>Subtotal</li>
+<li>Tax, if applicable</li>
+<li>Discounts</li>
+<li>Total amount</li>
+<li>Amount paid</li>
+<li>Outstanding balance</li>
+<li>Payment instructions</li>
+<li>Status</li>
+</ul>
+<h3 id="automations_5">Automations</h3>
+<ul>
+<li>Generate a contract draft from the approved proposal.</li>
+<li>Generate the initial invoice.</li>
+<li>Draft a deposit payment email.</li>
+<li>Track invoice due dates.</li>
+<li>Suggest payment reminders.</li>
+<li>Record payment confirmations.</li>
+<li>Create a project-start task after the required agreement and deposit conditions are verified.</li>
+</ul>
+<p>Do not automatically mark invoices as paid merely because the client reports a payment.</p>
+<p>Require verified payment records or explicit administrator confirmation.</p>
+<h3 id="completion-conditions_5">Completion conditions</h3>
+<p>The project can enter the active implementation stage only after its required contractual and payment conditions are satisfied.</p>
+<hr/>
+<h2 id="10-module-7-client-onboarding">10. MODULE 7 — CLIENT ONBOARDING</h2>
+<p>Develop an onboarding management workspace.</p>
+<h3 id="asset-collection">Asset collection</h3>
+<p>Support:</p>
+<ul>
+<li>Company logo</li>
+<li>Brand colors</li>
+<li>Fonts</li>
+<li>Written content</li>
+<li>Product information</li>
+<li>Service descriptions</li>
+<li>Images</li>
+<li>Videos</li>
+<li>Social media links</li>
+<li>Business address</li>
+<li>Contact details</li>
+<li>Domain information</li>
+<li>Hosting information</li>
+<li>Other supporting documents</li>
+</ul>
+<h3 id="onboarding-checklist">Onboarding checklist</h3>
+<p>Generate a checklist based on the approved project scope.</p>
+<p>Each checklist item must have:</p>
+<ul>
+<li>Name</li>
+<li>Description</li>
+<li>Responsible party</li>
+<li>Required or optional status</li>
+<li>Due date</li>
+<li>Completion status</li>
+<li>Attachment references</li>
+</ul>
+<h3 id="automations_6">Automations</h3>
+<ul>
+<li>Generate onboarding welcome emails.</li>
+<li>Generate asset request emails.</li>
+<li>Remind the administrator about missing client materials.</li>
+<li>Track asset submission deadlines.</li>
+<li>Show missing items on the project dashboard.</li>
+<li>Update onboarding completion progress.</li>
+</ul>
+<h3 id="security-requirements">Security requirements</h3>
+<p>Do not store plaintext passwords supplied by clients.</p>
+<p>Prefer account invitations and delegated access for third-party platforms.</p>
+<p>If secure credential storage is required in a future version, use dedicated secrets management rather than ordinary database text fields.</p>
+<h3 id="completion-conditions_6">Completion conditions</h3>
+<p>Require all critical onboarding materials or documented exceptions before completing the stage.</p>
+<hr/>
+<h2 id="11-module-8-website-design-and-approval">11. MODULE 8 — WEBSITE DESIGN AND APPROVAL</h2>
+<p>Develop a design review and approval workspace.</p>
+<h3 id="design-management">Design management</h3>
+<p>Support:</p>
+<ul>
+<li>Sitemap files</li>
+<li>Wireframes</li>
+<li>Design mockups</li>
+<li>Desktop designs</li>
+<li>Tablet designs</li>
+<li>Mobile designs</li>
+<li>Figma reference links</li>
+<li>Design versions</li>
+<li>Client comments</li>
+<li>Revision requests</li>
+<li>Approval records</li>
+</ul>
+<h3 id="design-revision-tracking">Design revision tracking</h3>
+<p>Each revision request must contain:</p>
+<ul>
+<li>Request number</li>
+<li>Submitted date</li>
+<li>Description</li>
+<li>Related design file</li>
+<li>Revision category</li>
+<li>Included or billable status</li>
+<li>Resolution notes</li>
+<li>Completion date</li>
+</ul>
+<p>Track the number of included revision rounds used.</p>
+<h3 id="automations_7">Automations</h3>
+<ul>
+<li>Generate design review emails.</li>
+<li>Generate design approval requests.</li>
+<li>Remind the administrator about pending approvals.</li>
+<li>Record design review decisions.</li>
+<li>Warn when the agreed revision allowance has been exceeded.</li>
+<li>Create a change request when a proposed modification falls outside the approved scope.</li>
+</ul>
+<h3 id="templates_5">Templates</h3>
+<ul>
+<li>Design submission email</li>
+<li>Design feedback form</li>
+<li>Revision request</li>
+<li>Design approval confirmation</li>
+<li>Design milestone invoice</li>
+</ul>
+<h3 id="completion-conditions_7">Completion conditions</h3>
+<p>Require explicit design approval before closing the stage.</p>
+<hr/>
+<h2 id="12-module-9-website-development">12. MODULE 9 — WEBSITE DEVELOPMENT</h2>
+<p>Develop a project development dashboard.</p>
+<h3 id="development-tracking">Development tracking</h3>
+<p>Support:</p>
+<ul>
+<li>Development tasks</li>
+<li>Features</li>
+<li>Subtasks</li>
+<li>Milestones</li>
+<li>Estimated hours</li>
+<li>Actual hours</li>
+<li>Task priorities</li>
+<li>Dependencies</li>
+<li>Assigned developers</li>
+<li>Due dates</li>
+<li>Completion percentages</li>
+<li>Blockers</li>
+<li>Code repository references</li>
+<li>Staging URLs</li>
+<li>Deployment environment notes</li>
+</ul>
+<h3 id="task-statuses">Task statuses</h3>
+<ul>
+<li>Backlog</li>
+<li>Ready</li>
+<li>In Progress</li>
+<li>Blocked</li>
+<li>In Review</li>
+<li>Testing</li>
+<li>Completed</li>
+<li>Canceled</li>
+</ul>
+<h3 id="project-board">Project board</h3>
+<p>Implement a Kanban-style task board.</p>
+<p>Allow tasks to be moved between columns.</p>
+<p>Use asynchronous JavaScript requests to update task statuses without refreshing the entire page.</p>
+<h3 id="development-progress-calculation">Development progress calculation</h3>
+<p>Calculate progress using completed estimated task hours divided by total estimated task hours.</p>
+<p>Clearly identify this as a task-estimate-based progress indicator, not a guarantee of actual completion or readiness.</p>
+<h3 id="automations_8">Automations</h3>
+<ul>
+<li>Create development tasks from approved scope items.</li>
+<li>Track overdue tasks.</li>
+<li>Generate weekly project progress summaries.</li>
+<li>Draft progress update emails.</li>
+<li>Highlight blockers.</li>
+<li>Update milestone progress.</li>
+<li>Detect approved scope changes that need additional development tasks.</li>
+</ul>
+<h3 id="templates_6">Templates</h3>
+<ul>
+<li>Weekly progress update</li>
+<li>Development milestone report</li>
+<li>Blocker notification</li>
+<li>Delay notification</li>
+<li>Technical issue report</li>
+<li>Client clarification request</li>
+</ul>
+<h3 id="completion-conditions_8">Completion conditions</h3>
+<p>Require the agreed development features to be completed and ready for QA.</p>
+<hr/>
+<h2 id="13-module-10-testing-and-revisions">13. MODULE 10 — TESTING AND REVISIONS</h2>
+<p>Develop a complete QA and User Acceptance Testing management workspace.</p>
+<h3 id="testing-categories">Testing categories</h3>
+<ul>
+<li>Functional testing</li>
+<li>Responsive testing</li>
+<li>Browser compatibility</li>
+<li>Accessibility</li>
+<li>Performance</li>
+<li>Security</li>
+<li>Form processing</li>
+<li>Email integrations</li>
+<li>Payment integrations, if applicable</li>
+<li>Content verification</li>
+<li>SEO basics</li>
+<li>User acceptance testing</li>
+</ul>
+<h3 id="test-case-fields">Test case fields</h3>
+<ul>
+<li>Test case ID</li>
+<li>Test name</li>
+<li>Description</li>
+<li>Preconditions</li>
+<li>Steps</li>
+<li>Expected result</li>
+<li>Actual result</li>
+<li>Pass or fail</li>
+<li>Severity</li>
+<li>Tester</li>
+<li>Testing date</li>
+<li>Evidence attachment</li>
+</ul>
+<h3 id="bug-tracking">Bug tracking</h3>
+<p>Each bug must have:</p>
+<ul>
+<li>Bug ID</li>
+<li>Description</li>
+<li>Related feature</li>
+<li>Severity</li>
+<li>Priority</li>
+<li>Reproduction steps</li>
+<li>Expected behavior</li>
+<li>Actual behavior</li>
+<li>Assigned developer</li>
+<li>Status</li>
+<li>Resolution details</li>
+</ul>
+<h3 id="revision-classification">Revision classification</h3>
+<p>Distinguish among:</p>
+<ol>
+<li>Defects</li>
+<li>Included revisions</li>
+<li>Out-of-scope change requests</li>
+</ol>
+<h3 id="automations_9">Automations</h3>
+<ul>
+<li>Generate standard test cases.</li>
+<li>Create bug records from failed tests.</li>
+<li>Track unresolved critical defects.</li>
+<li>Draft client review invitations.</li>
+<li>Track user acceptance feedback.</li>
+<li>Generate QA reports.</li>
+<li>Create change request drafts for out-of-scope modifications.</li>
+</ul>
+<h3 id="completion-conditions_9">Completion conditions</h3>
+<p>Do not allow a project to be automatically marked ready for final acceptance if unresolved release-blocking defects remain.</p>
+<hr/>
+<h2 id="14-module-11-final-acceptance-and-payment">14. MODULE 11 — FINAL ACCEPTANCE AND PAYMENT</h2>
+<p>Develop a final acceptance workspace.</p>
+<h3 id="requirements">Requirements</h3>
+<p>Record:</p>
+<ul>
+<li>Final tested version</li>
+<li>Open issues</li>
+<li>Agreed exceptions</li>
+<li>Client acceptance status</li>
+<li>Client acceptance date</li>
+<li>Accepting person's name</li>
+<li>Evidence of written acceptance</li>
+<li>Final invoice</li>
+<li>Outstanding balance</li>
+</ul>
+<h3 id="automations_10">Automations</h3>
+<ul>
+<li>Generate final review emails.</li>
+<li>Generate acceptance request documents.</li>
+<li>Produce final invoices.</li>
+<li>Track pending payments.</li>
+<li>Prepare launch readiness checklists.</li>
+</ul>
+<h3 id="approval-rules">Approval rules</h3>
+<p>Require explicit administrator verification of client acceptance.</p>
+<p>Verify final payment according to the contract's payment schedule.</p>
+<p>Do not confuse acceptance of the website with authorization to launch it.</p>
+<p>These must be separately recorded when required.</p>
+<hr/>
+<h2 id="15-module-12-deployment-and-launch">15. MODULE 12 — DEPLOYMENT AND LAUNCH</h2>
+<p>Develop a website launch management workspace.</p>
+<h3 id="deployment-records">Deployment records</h3>
+<p>Track:</p>
+<ul>
+<li>Production URL</li>
+<li>Hosting provider</li>
+<li>Domain registrar</li>
+<li>Deployment date</li>
+<li>Deployment method</li>
+<li>Deployment status</li>
+<li>Backup confirmation</li>
+<li>HTTPS status</li>
+<li>Production environment checks</li>
+<li>Post-deployment testing</li>
+<li>Launch approval</li>
+<li>Rollback plan</li>
+</ul>
+<h3 id="pre-launch-checklist">Pre-launch checklist</h3>
+<p>Include:</p>
+<ul>
+<li>Client approval recorded</li>
+<li>Contractual payment conditions satisfied</li>
+<li>Required functionality tested</li>
+<li>Production configuration completed</li>
+<li>Domain and DNS prepared</li>
+<li>HTTPS active</li>
+<li>Production secrets configured</li>
+<li>Backups available</li>
+<li>Administrative accounts configured</li>
+<li>Required content finalized</li>
+<li>Privacy-related requirements checked</li>
+<li>Launch authorization recorded</li>
+</ul>
+<h3 id="automations_11">Automations</h3>
+<ul>
+<li>Generate launch readiness reports.</li>
+<li>Identify incomplete release requirements.</li>
+<li>Draft launch announcement emails.</li>
+<li>Schedule post-launch verification tasks.</li>
+<li>Record launch completion.</li>
+</ul>
+<h3 id="critical-restriction">Critical restriction</h3>
+<p>The CRM must not automatically deploy, replace, or modify a client's production website merely because a workflow stage changes.</p>
+<p>Actual deployment must remain a separately authorized operation.</p>
+<hr/>
+<h2 id="16-module-13-handover-and-training">16. MODULE 13 — HANDOVER AND TRAINING</h2>
+<p>Develop a website handover workspace.</p>
+<h3 id="handover-checklist">Handover checklist</h3>
+<p>Support:</p>
+<ul>
+<li>Production URL</li>
+<li>Domain ownership confirmation</li>
+<li>Hosting ownership confirmation</li>
+<li>Administrative account transfer</li>
+<li>Source code delivery, if included</li>
+<li>Design asset delivery, if included</li>
+<li>Documentation</li>
+<li>Backup instructions</li>
+<li>Maintenance requirements</li>
+<li>Third-party licenses</li>
+<li>Training records</li>
+<li>Outstanding obligations</li>
+</ul>
+<h3 id="documentation-generator">Documentation generator</h3>
+<p>Automatically assemble a handover document from approved project data.</p>
+<h3 id="training-records">Training records</h3>
+<p>Track:</p>
+<ul>
+<li>Training date</li>
+<li>Participants</li>
+<li>Topics covered</li>
+<li>Resources provided</li>
+<li>Follow-up questions</li>
+<li>Training completion status</li>
+</ul>
+<h3 id="automations_12">Automations</h3>
+<ul>
+<li>Generate handover checklists.</li>
+<li>Generate project completion reports.</li>
+<li>Draft website handover emails.</li>
+<li>Generate documentation cover pages.</li>
+<li>Schedule warranty expiration reminders.</li>
+<li>Prepare project closure records.</li>
+</ul>
+<h3 id="completion-conditions_10">Completion conditions</h3>
+<p>Require confirmation that the agreed handover deliverables were provided.</p>
+<hr/>
+<h2 id="17-module-14-maintenance-and-support">17. MODULE 14 — MAINTENANCE AND SUPPORT</h2>
+<p>Develop an optional maintenance management module.</p>
+<h3 id="maintenance-contracts">Maintenance contracts</h3>
+<p>Support:</p>
+<ul>
+<li>Maintenance plan name</li>
+<li>Client</li>
+<li>Website</li>
+<li>Monthly fee</li>
+<li>Billing frequency</li>
+<li>Start date</li>
+<li>Renewal date</li>
+<li>Covered services</li>
+<li>Excluded services</li>
+<li>Support hours</li>
+<li>Response expectations</li>
+<li>Contract status</li>
+</ul>
+<h3 id="support-ticket-management">Support ticket management</h3>
+<p>Each support ticket must contain:</p>
+<ul>
+<li>Ticket number</li>
+<li>Client</li>
+<li>Related website</li>
+<li>Issue category</li>
+<li>Description</li>
+<li>Priority</li>
+<li>Status</li>
+<li>Submitted date</li>
+<li>Assigned developer</li>
+<li>Resolution</li>
+<li>Time spent</li>
+</ul>
+<h3 id="ticket-statuses">Ticket statuses</h3>
+<ul>
+<li>Open</li>
+<li>Investigating</li>
+<li>Awaiting Client</li>
+<li>In Progress</li>
+<li>Resolved</li>
+<li>Closed</li>
+</ul>
+<h3 id="maintenance-activities">Maintenance activities</h3>
+<p>Track:</p>
+<ul>
+<li>Software updates</li>
+<li>Backup checks</li>
+<li>Security checks</li>
+<li>Content updates</li>
+<li>Performance reviews</li>
+<li>Uptime incidents</li>
+<li>Plugin updates</li>
+<li>Domain renewal dates</li>
+<li>Hosting renewal dates</li>
+</ul>
+<h3 id="automations_13">Automations</h3>
+<ul>
+<li>Generate recurring maintenance tasks.</li>
+<li>Draft maintenance reports.</li>
+<li>Prepare renewal notices.</li>
+<li>Track subscription invoices.</li>
+<li>Generate follow-up recommendations.</li>
+<li>Track warranty expiration dates.</li>
+</ul>
+<p>Do not claim that maintenance checks were performed unless the checks have verifiable execution records or human confirmation.</p>
+<hr/>
+<h2 id="18-central-client-management-module">18. CENTRAL CLIENT MANAGEMENT MODULE</h2>
+<p>Create a centralized CRM that connects all stages.</p>
+<p>Each client profile must display:</p>
+<ul>
+<li>Personal and business contact information</li>
+<li>Active projects</li>
+<li>Completed projects</li>
+<li>Lead history</li>
+<li>Inquiry history</li>
+<li>Email history</li>
+<li>Meeting notes</li>
+<li>Contracts</li>
+<li>Proposals</li>
+<li>Invoices</li>
+<li>Payments</li>
+<li>Files</li>
+<li>Support tickets</li>
+<li>Maintenance subscriptions</li>
+<li>Activity timeline</li>
+</ul>
+<p>Clicking a client should display their full history and allow navigation to their projects.</p>
+<p>Add search, filtering, sorting, and archiving.</p>
+<p>Use soft deletion for important business records where appropriate, with retention and deletion controls.</p>
+<hr/>
+<h2 id="19-email-automation-system">19. EMAIL AUTOMATION SYSTEM</h2>
+<p>Develop a dedicated email management module using yagmail.</p>
+<h3 id="email-configuration">Email configuration</h3>
+<p>Store configuration such as:</p>
+<ul>
+<li>Sender address</li>
+<li>Sender display name</li>
+<li>SMTP configuration</li>
+<li>Reply-to address</li>
+<li>Email signature</li>
+<li>Business name</li>
+<li>Default time zone</li>
+</ul>
+<p>Store credentials through environment variables or secure deployment configuration.</p>
+<p>Do not put email passwords in SQLite plaintext columns.</p>
+<h3 id="email-templates">Email templates</h3>
+<p>Create editable templates for all lifecycle stages.</p>
+<p>Every template must support variables such as:</p>
+<ul>
+<li>{{client_name}}</li>
+<li>{{business_name}}</li>
+<li>{{project_name}}</li>
+<li>{{project_id}}</li>
+<li>{{project_status}}</li>
+<li>{{invoice_number}}</li>
+<li>{{invoice_amount}}</li>
+<li>{{invoice_due_date}}</li>
+<li>{{milestone_name}}</li>
+<li>{{developer_name}}</li>
+<li>{{business_email}}</li>
+</ul>
+<p>Validate template variables and safely handle missing values.</p>
+<h3 id="email-composition">Email composition</h3>
+<p>Build an internal email composer with:</p>
+<ul>
+<li>Recipient</li>
+<li>Subject</li>
+<li>Body</li>
+<li>Template selector</li>
+<li>Preview</li>
+<li>Draft saving</li>
+<li>Attachments</li>
+<li>Send button</li>
+<li>Send status</li>
+<li>Error reporting</li>
+</ul>
+<p>Support rich HTML templates and a plain-text alternative.</p>
+<h3 id="email-automation-types">Email automation types</h3>
+<ol>
+<li>Manual email</li>
+<li>Automatically generated draft</li>
+<li>Scheduled email requiring approval</li>
+<li>Explicitly authorized transactional automation</li>
+</ol>
+<p>Examples of transactional automation include routine project status notifications and payment reminders, subject to configured rules and applicable consent requirements.</p>
+<h3 id="approval-workflow">Approval workflow</h3>
+<p>Use the following:</p>
+<p>Event occurs
+→ Automation evaluates conditions
+→ Email draft is generated
+→ Administrator reviews, edits, and approves
+→ Email is queued
+→ Email is sent
+→ Delivery attempt is logged</p>
+<p>For approved automatic emails, allow the administrator to configure clearly defined sending rules.</p>
+<h3 id="email-tracking">Email tracking</h3>
+<p>Record:</p>
+<ul>
+<li>Email ID</li>
+<li>Associated client</li>
+<li>Associated project</li>
+<li>Recipient</li>
+<li>Subject</li>
+<li>Rendered body or secure body reference</li>
+<li>Template ID</li>
+<li>Creation date</li>
+<li>Scheduled time</li>
+<li>Sent time</li>
+<li>Sending status</li>
+<li>Delivery provider response</li>
+<li>Failure reason</li>
+</ul>
+<p>Do not mark an email as opened or read unless a legitimate and properly disclosed tracking mechanism supports that status.</p>
+<p>A successful SMTP submission does not guarantee inbox delivery.</p>
+<h3 id="incoming-email-limitations">Incoming email limitations</h3>
+<p>yagmail is primarily an email-sending library.</p>
+<p>Do not pretend it automatically reads incoming messages or detects client replies.</p>
+<p>Implement a separate optional incoming-email adapter using an explicitly configured Gmail API or IMAP integration if inbound synchronization is required.</p>
+<p>Otherwise, allow incoming messages and client responses to be recorded manually.</p>
+<h3 id="reliability">Reliability</h3>
+<p>Implement:</p>
+<ul>
+<li>Send queues</li>
+<li>Retry policies</li>
+<li>Maximum retry limits</li>
+<li>Duplicate-send protection</li>
+<li>Error logs</li>
+<li>Scheduled sending</li>
+<li>Email opt-out and suppression controls where applicable</li>
+<li>Test-email mode</li>
+<li>Administrator-controlled automation pause</li>
+</ul>
+<hr/>
+<h2 id="20-document-template-engine">20. DOCUMENT TEMPLATE ENGINE</h2>
+<p>Develop a centralized template management system.</p>
+<p>Support creating, editing, duplicating, previewing, archiving, and exporting templates.</p>
+<h3 id="required-templates">Required templates</h3>
+<p><strong>Sales and discovery</strong>
+- Lead inquiry form
+- Discovery questionnaire
+- Consultation notes
+- Requirements document</p>
+<p><strong>Project planning</strong>
+- Scope of Work
+- Project timeline
+- Milestone plan
+- Feature specification</p>
+<p><strong>Commercial</strong>
+- Project proposal
+- Quotation
+- Development agreement
+- Invoice
+- Payment reminder
+- Receipt or payment acknowledgment, as appropriate</p>
+<p><strong>Design and development</strong>
+- Design feedback form
+- Design approval
+- Weekly progress report
+- Change request
+- Bug report</p>
+<p><strong>Delivery</strong>
+- QA report
+- UAT checklist
+- Acceptance form
+- Launch checklist
+- Handover document
+- Project completion report</p>
+<p><strong>Support</strong>
+- Maintenance agreement
+- Support ticket
+- Maintenance report
+- Renewal reminder</p>
+<h3 id="template-engine-features">Template engine features</h3>
+<ul>
+<li>Dynamic variable substitution</li>
+<li>Client and project data binding</li>
+<li>Template categories</li>
+<li>Template versioning</li>
+<li>Document preview</li>
+<li>PDF export</li>
+<li>Markdown export where appropriate</li>
+<li>Optional company branding</li>
+<li>Draft and finalized statuses</li>
+<li>Document history</li>
+</ul>
+<p>Ensure templates are escaped appropriately and that untrusted content cannot execute code.</p>
+<hr/>
+<h2 id="21-financial-management">21. FINANCIAL MANAGEMENT</h2>
+<p>Build a financial dashboard.</p>
+<h3 id="financial-information">Financial information</h3>
+<p>Track:</p>
+<ul>
+<li>Quoted revenue</li>
+<li>Contracted project value</li>
+<li>Invoiced amounts</li>
+<li>Verified received payments</li>
+<li>Outstanding balances</li>
+<li>Overdue invoices</li>
+<li>Project expenses</li>
+<li>Recurring revenue</li>
+<li>Maintenance subscriptions</li>
+</ul>
+<h3 id="financial-charts">Financial charts</h3>
+<p>Display:</p>
+<ul>
+<li>Monthly revenue</li>
+<li>Monthly expenses</li>
+<li>Outstanding receivables</li>
+<li>Revenue by client</li>
+<li>Revenue by project</li>
+<li>Revenue by service type</li>
+<li>Paid versus unpaid invoices</li>
+</ul>
+<h3 id="financial-rules">Financial rules</h3>
+<p>Never count quotations as earned revenue.</p>
+<p>Distinguish:</p>
+<ul>
+<li>Proposed amounts</li>
+<li>Contracted amounts</li>
+<li>Invoiced amounts</li>
+<li>Collected payments</li>
+</ul>
+<p>Calculate balances and totals consistently using Decimal arithmetic.</p>
+<p>Provide configurable currency formatting, with Philippine peso as the default.</p>
+<p>Do not label a financial report as a legally compliant tax or accounting statement without the necessary business rules and verification.</p>
+<hr/>
+<h2 id="22-tasks-calendar-and-reminders">22. TASKS, CALENDAR, AND REMINDERS</h2>
+<p>Create a unified task and schedule management system.</p>
+<h3 id="task-fields">Task fields</h3>
+<ul>
+<li>Task title</li>
+<li>Description</li>
+<li>Associated client</li>
+<li>Associated project</li>
+<li>Workflow stage</li>
+<li>Priority</li>
+<li>Due date</li>
+<li>Status</li>
+<li>Assigned user</li>
+<li>Notes</li>
+<li>Completion date</li>
+</ul>
+<h3 id="calendar">Calendar</h3>
+<p>Display:</p>
+<ul>
+<li>Project milestones</li>
+<li>Meetings</li>
+<li>Invoice due dates</li>
+<li>Client follow-ups</li>
+<li>Design deadlines</li>
+<li>Development deadlines</li>
+<li>Maintenance activities</li>
+<li>Warranty expiration dates</li>
+</ul>
+<h3 id="automation">Automation</h3>
+<p>Generate tasks from workflow events.</p>
+<p>Examples:</p>
+<ul>
+<li>Proposal accepted → Generate contract preparation task.</li>
+<li>Contract approved → Generate initial invoice task.</li>
+<li>Deposit verified → Generate onboarding task.</li>
+<li>Design approved → Generate development milestone tasks.</li>
+<li>QA passed → Generate client acceptance request task.</li>
+<li>Launch completed → Generate handover task.</li>
+<li>Handover completed → Generate warranty follow-up task.</li>
+</ul>
+<p>Tasks must not duplicate when the same workflow event is processed more than once.</p>
+<hr/>
+<h2 id="23-dashboards-and-analytics">23. DASHBOARDS AND ANALYTICS</h2>
+<p>Develop multiple dashboard views.</p>
+<h3 id="main-dashboard">Main dashboard</h3>
+<p>Show:</p>
+<ul>
+<li>Total clients</li>
+<li>Active leads</li>
+<li>Active projects</li>
+<li>Projects awaiting approval</li>
+<li>Overdue tasks</li>
+<li>Outstanding invoices</li>
+<li>Upcoming milestones</li>
+<li>Pending email drafts</li>
+<li>Recent activity</li>
+<li>Monthly revenue</li>
+</ul>
+<h3 id="client-dashboard">Client dashboard</h3>
+<p>Show an individual client's projects, payments, messages, documents, and action history.</p>
+<h3 id="project-dashboard">Project dashboard</h3>
+<p>Show:</p>
+<ul>
+<li>Current lifecycle stage</li>
+<li>Project progress</li>
+<li>Contract value</li>
+<li>Payment progress</li>
+<li>Next milestone</li>
+<li>Current blockers</li>
+<li>Outstanding approvals</li>
+<li>Overdue tasks</li>
+<li>Project files</li>
+<li>Activity timeline</li>
+</ul>
+<h3 id="analytics-dashboard">Analytics dashboard</h3>
+<p>Provide charts for:</p>
+<ul>
+<li>Lead conversion</li>
+<li>Project completion</li>
+<li>Average project duration</li>
+<li>Project stage distribution</li>
+<li>Revenue trends</li>
+<li>Client acquisition channels</li>
+<li>Maintenance revenue</li>
+<li>Overdue invoice trends</li>
+</ul>
+<p>Include date filters and CSV exports.</p>
+<hr/>
+<h2 id="24-user-interface-and-user-experience">24. USER INTERFACE AND USER EXPERIENCE</h2>
+<p>Create a modern, professional business application.</p>
+<h3 id="main-layout">Main layout</h3>
+<p>Left sidebar:</p>
+<ul>
+<li>Dashboard</li>
+<li>Leads</li>
+<li>Clients</li>
+<li>Inquiries</li>
+<li>Projects</li>
+<li>Tasks</li>
+<li>Calendar</li>
+<li>Proposals</li>
+<li>Contracts</li>
+<li>Invoices</li>
+<li>Payments</li>
+<li>Email Center</li>
+<li>Documents</li>
+<li>Maintenance</li>
+<li>Analytics</li>
+<li>Settings</li>
+</ul>
+<p>Top navigation:</p>
+<ul>
+<li>Global search</li>
+<li>Quick actions</li>
+<li>Notifications</li>
+<li>User menu</li>
+</ul>
+<h3 id="ui-requirements">UI requirements</h3>
+<ul>
+<li>Responsive desktop and mobile layouts</li>
+<li>Clean typography</li>
+<li>Consistent spacing</li>
+<li>Accessible contrast</li>
+<li>Clear navigation</li>
+<li>Light and dark mode</li>
+<li>Searchable tables</li>
+<li>Filters and sorting</li>
+<li>Status indicators</li>
+<li>Modal dialogs</li>
+<li>Toast notifications</li>
+<li>Confirmations for destructive actions</li>
+<li>Loading indicators</li>
+<li>Empty states</li>
+<li>Friendly validation messages</li>
+</ul>
+<h3 id="project-lifecycle-interface">Project lifecycle interface</h3>
+<p>Each project must have a visual lifecycle timeline.</p>
+<p>Selecting a stage should display:</p>
+<ul>
+<li>Stage description</li>
+<li>Requirements</li>
+<li>Checklist</li>
+<li>Required documents</li>
+<li>Email templates</li>
+<li>Pending tasks</li>
+<li>Completed tasks</li>
+<li>Approvals</li>
+<li>Next actions</li>
+</ul>
+<p>Include a prominent "Complete Stage" action.</p>
+<p>This action must verify the stage completion requirements before allowing progression.</p>
+<hr/>
+<h2 id="25-database-design">25. DATABASE DESIGN</h2>
+<p>Create relational SQLAlchemy models.</p>
+<p>At minimum, implement:</p>
+<ul>
+<li>User</li>
+<li>Lead</li>
+<li>Client</li>
+<li>Contact</li>
+<li>Inquiry</li>
+<li>Project</li>
+<li>ProjectStage</li>
+<li>StageTransition</li>
+<li>Requirement</li>
+<li>ScopeItem</li>
+<li>ProjectMilestone</li>
+<li>Task</li>
+<li>TaskDependency</li>
+<li>Proposal</li>
+<li>ProposalItem</li>
+<li>Contract</li>
+<li>Invoice</li>
+<li>InvoiceItem</li>
+<li>Payment</li>
+<li>Expense</li>
+<li>Document</li>
+<li>DocumentTemplate</li>
+<li>FileAttachment</li>
+<li>EmailTemplate</li>
+<li>EmailDraft</li>
+<li>EmailMessage</li>
+<li>EmailQueue</li>
+<li>EmailAutomationRule</li>
+<li>ScheduledJob</li>
+<li>Meeting</li>
+<li>MeetingNote</li>
+<li>DesignSubmission</li>
+<li>RevisionRequest</li>
+<li>ChangeRequest</li>
+<li>Approval</li>
+<li>TestCase</li>
+<li>TestExecution</li>
+<li>BugReport</li>
+<li>DeploymentRecord</li>
+<li>HandoverRecord</li>
+<li>TrainingRecord</li>
+<li>MaintenanceAgreement</li>
+<li>MaintenanceTask</li>
+<li>SupportTicket</li>
+<li>Notification</li>
+<li>ActivityLog</li>
+<li>AuditLog</li>
+<li>ApplicationSetting</li>
+</ul>
+<h3 id="database-requirements">Database requirements</h3>
+<ul>
+<li>Primary keys</li>
+<li>Foreign keys</li>
+<li>Proper relationships</li>
+<li>Unique constraints</li>
+<li>Indexes</li>
+<li>Creation timestamps</li>
+<li>Modification timestamps</li>
+<li>Status values</li>
+<li>Referential integrity</li>
+<li>Validation</li>
+<li>Migration support</li>
+<li>Safe handling of deletion and archival</li>
+</ul>
+<p>Financial records must preserve historical amounts.</p>
+<p>Do not silently overwrite issued invoices, executed contracts, or finalized approval records.</p>
+<p>Use new versions, corrections, or adjustment records when appropriate.</p>
+<hr/>
+<h2 id="26-automation-engine">26. AUTOMATION ENGINE</h2>
+<p>Build a centralized rule-based automation system.</p>
+<p>Each rule must contain:</p>
+<ul>
+<li>Rule ID</li>
+<li>Rule name</li>
+<li>Description</li>
+<li>Trigger event</li>
+<li>Conditions</li>
+<li>Action</li>
+<li>Enabled status</li>
+<li>Approval requirement</li>
+<li>Last executed time</li>
+<li>Execution result</li>
+</ul>
+<h3 id="example-rule">Example rule</h3>
+<p>Trigger:
+A proposal changes to Accepted.</p>
+<p>Conditions:
+- Proposal has a valid approval record.
+- The project is active.
+- No contract preparation task already exists.</p>
+<p>Actions:
+- Create contract preparation task.
+- Generate contract draft.
+- Create administrator notification.
+- Update the workflow readiness indicators.</p>
+<h3 id="reliability-requirements">Reliability requirements</h3>
+<ul>
+<li>Idempotent operations</li>
+<li>Transaction-safe database changes</li>
+<li>Automation execution logs</li>
+<li>Error handling</li>
+<li>Retry policies</li>
+<li>Prevention of duplicate actions</li>
+<li>Ability to disable automations</li>
+<li>Administrator override controls</li>
+</ul>
+<h3 id="important-scheduler-limitation">Important scheduler limitation</h3>
+<p>APScheduler inside a locally running Flask application only performs work while the relevant process is running.</p>
+<p>Design scheduled jobs so they are not silently assumed to execute while the developer's computer is turned off.</p>
+<p>Use a single dedicated scheduler process or another safe architecture that prevents multiple Flask workers from running the same job.</p>
+<p>For reliable 24/7 scheduling, document how to deploy a persistent scheduler service.</p>
+<hr/>
+<h2 id="27-security-requirements">27. SECURITY REQUIREMENTS</h2>
+<p>Implement:</p>
+<ul>
+<li>Secure login</li>
+<li>Password hashing</li>
+<li>CSRF protection</li>
+<li>Session security</li>
+<li>Role-based authorization where applicable</li>
+<li>Server-side input validation</li>
+<li>File upload validation</li>
+<li>Safe file storage</li>
+<li>Protection against SQL injection</li>
+<li>Protection against XSS</li>
+<li>Secure error handling</li>
+<li>Rate limiting for authentication and public endpoints</li>
+<li>Secrets stored outside source control</li>
+<li>Activity and audit logging</li>
+<li>Backup and restoration procedures</li>
+<li>Protection against unauthorized access to client files</li>
+</ul>
+<h3 id="uploaded-documents">Uploaded documents</h3>
+<p>Validate:</p>
+<ul>
+<li>File type</li>
+<li>File size</li>
+<li>Filename</li>
+<li>Storage destination</li>
+<li>Access permissions</li>
+</ul>
+<p>Do not trust user-provided filenames or MIME types.</p>
+<h3 id="data-protection">Data protection</h3>
+<p>Implement data export, retention policies, and deletion workflows.</p>
+<p>Protect client personal information and ensure the application supports compliance with applicable privacy requirements.</p>
+<p>Do not place confidential client data into ordinary error logs.</p>
+<hr/>
+<h2 id="28-proposed-project-structure">28. PROPOSED PROJECT STRUCTURE</h2>
+<p>Use a modular directory structure similar to:</p>
+<pre><code class="language-text">webdev-crm/
+├── app/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── extensions.py
+│   ├── models/
+│   ├── blueprints/
+│   │   ├── auth/
+│   │   ├── dashboard/
+│   │   ├── leads/
+│   │   ├── clients/
+│   │   ├── inquiries/
+│   │   ├── projects/
+│   │   ├── proposals/
+│   │   ├── contracts/
+│   │   ├── invoices/
+│   │   ├── payments/
+│   │   ├── tasks/
+│   │   ├── email/
+│   │   ├── documents/
+│   │   ├── approvals/
+│   │   ├── qa/
+│   │   ├── maintenance/
+│   │   ├── analytics/
+│   │   └── settings/
+│   ├── services/
+│   │   ├── lifecycle_service.py
+│   │   ├── automation_service.py
+│   │   ├── email_service.py
+│   │   ├── document_service.py
+│   │   ├── invoice_service.py
+│   │   ├── notification_service.py
+│   │   └── reporting_service.py
+│   ├── automations/
+│   ├── forms/
+│   ├── templates/
+│   │   ├── layouts/
+│   │   ├── components/
+│   │   ├── dashboard/
+│   │   ├── clients/
+│   │   ├── projects/
+│   │   ├── email/
+│   │   └── documents/
+│   ├── static/
+│   │   ├── css/
+│   │   ├── js/
+│   │   └── images/
+│   └── utils/
+├── migrations/
+├── tests/
+├── instance/
+├── storage/
+│   ├── uploads/
+│   ├── exports/
+│   └── backups/
+├── scheduler/
+├── scripts/
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── run.py
+└── README.md
+</code></pre>
+<p>Refine the structure where necessary while maintaining a clean separation of concerns.</p>
+<hr/>
+<h2 id="29-required-page-routes">29. REQUIRED PAGE ROUTES</h2>
+<p>Implement logical routes such as:</p>
+<ul>
+<li>/login</li>
+<li>/dashboard</li>
+<li>/leads</li>
+<li>/leads/new</li>
+<li>/clients</li>
+<li>/clients/new</li>
+<li>/clients/<id></id></li>
+<li>/projects</li>
+<li>/projects/new</li>
+<li>/projects/<id></id></li>
+<li>/projects/<id>/lifecycle</id></li>
+<li>/projects/<id>/scope</id></li>
+<li>/projects/<id>/design</id></li>
+<li>/projects/<id>/development</id></li>
+<li>/projects/<id>/testing</id></li>
+<li>/projects/<id>/launch</id></li>
+<li>/projects/<id>/handover</id></li>
+<li>/proposals</li>
+<li>/contracts</li>
+<li>/invoices</li>
+<li>/payments</li>
+<li>/tasks</li>
+<li>/calendar</li>
+<li>/email</li>
+<li>/email/templates</li>
+<li>/documents</li>
+<li>/documents/templates</li>
+<li>/maintenance</li>
+<li>/support</li>
+<li>/analytics</li>
+<li>/settings</li>
+<li>/settings/automations</li>
+</ul>
+<p>All ID-based routes must validate both resource existence and the user's authorization to access that resource.</p>
+<hr/>
+<h2 id="30-implementation-roadmap">30. IMPLEMENTATION ROADMAP</h2>
+<p>Build the application incrementally.</p>
+<h3 id="phase-1-foundation">Phase 1 — Foundation</h3>
+<p>Implement:</p>
+<ul>
+<li>Project structure</li>
+<li>Flask application factory</li>
+<li>Database configuration</li>
+<li>SQLAlchemy models</li>
+<li>Database migrations</li>
+<li>Authentication</li>
+<li>Main layout</li>
+<li>Dashboard shell</li>
+<li>Settings</li>
+</ul>
+<h3 id="phase-2-crm">Phase 2 — CRM</h3>
+<p>Implement:</p>
+<ul>
+<li>Leads</li>
+<li>Clients</li>
+<li>Inquiries</li>
+<li>Discovery records</li>
+<li>Client activity timeline</li>
+</ul>
+<h3 id="phase-3-project-lifecycle">Phase 3 — Project Lifecycle</h3>
+<p>Implement:</p>
+<ul>
+<li>Projects</li>
+<li>Lifecycle stages</li>
+<li>Stage transition rules</li>
+<li>Requirements</li>
+<li>Checklists</li>
+<li>Tasks</li>
+<li>Milestones</li>
+<li>Scope management</li>
+</ul>
+<h3 id="phase-4-commercial-operations">Phase 4 — Commercial Operations</h3>
+<p>Implement:</p>
+<ul>
+<li>Proposals</li>
+<li>Quotations</li>
+<li>Contracts</li>
+<li>Invoices</li>
+<li>Payments</li>
+<li>Financial calculations</li>
+</ul>
+<h3 id="phase-5-communications">Phase 5 — Communications</h3>
+<p>Implement:</p>
+<ul>
+<li>Email templates</li>
+<li>yagmail integration</li>
+<li>Email drafts</li>
+<li>Approval queue</li>
+<li>Email logs</li>
+<li>Scheduler</li>
+<li>Automation engine</li>
+</ul>
+<h3 id="phase-6-delivery-management">Phase 6 — Delivery Management</h3>
+<p>Implement:</p>
+<ul>
+<li>Onboarding</li>
+<li>Design reviews</li>
+<li>Revision tracking</li>
+<li>Development task board</li>
+<li>QA</li>
+<li>Bug tracking</li>
+<li>Acceptance</li>
+<li>Launch</li>
+<li>Handover</li>
+</ul>
+<h3 id="phase-7-support-and-analytics">Phase 7 — Support and Analytics</h3>
+<p>Implement:</p>
+<ul>
+<li>Maintenance</li>
+<li>Support tickets</li>
+<li>Recurring invoices</li>
+<li>Financial dashboards</li>
+<li>Project analytics</li>
+<li>Reports and CSV exports</li>
+</ul>
+<h3 id="phase-8-production-readiness">Phase 8 — Production Readiness</h3>
+<p>Implement:</p>
+<ul>
+<li>Security hardening</li>
+<li>Automated tests</li>
+<li>Backup/restore tests</li>
+<li>Error monitoring</li>
+<li>Integration tests</li>
+<li>UI testing</li>
+<li>Deployment documentation</li>
+<li>Example data</li>
+<li>Final documentation</li>
+</ul>
+<p>Do not begin the next phase while critical functionality in the current phase is broken.</p>
+<hr/>
+<h2 id="31-testing-requirements">31. TESTING REQUIREMENTS</h2>
+<p>Use pytest for automated backend tests.</p>
+<p>Test at least:</p>
+<ul>
+<li>Authentication</li>
+<li>Client CRUD operations</li>
+<li>Lead conversion</li>
+<li>Project creation</li>
+<li>Lifecycle transitions</li>
+<li>Scope approval conditions</li>
+<li>Proposal calculations</li>
+<li>Invoice calculations</li>
+<li>Payment balance updates</li>
+<li>Template rendering</li>
+<li>Email draft generation</li>
+<li>Email queue behavior</li>
+<li>Scheduled task handling</li>
+<li>Duplicate automation prevention</li>
+<li>File access permissions</li>
+<li>Approval workflows</li>
+<li>Change requests</li>
+<li>Bug tracking</li>
+<li>Maintenance scheduling</li>
+</ul>
+<p>Mock external SMTP calls so automated tests cannot accidentally email real people.</p>
+<p>Use separate test databases and development configuration.</p>
+<p>Implement an end-to-end test following a fictional lead from first inquiry to completed website handover.</p>
+<hr/>
+<h2 id="32-demonstration-data">32. DEMONSTRATION DATA</h2>
+<p>Create a development-only seed command with fictional data.</p>
+<p>Example:</p>
+<p>Client: Luna Coffee House</p>
+<p>Project: Business Website Development</p>
+<p>Project value: PHP 15,000</p>
+<p>Features:
+- Homepage
+- Menu
+- About page
+- Contact page
+- Contact form
+- Maps integration
+- Mobile responsiveness</p>
+<p>Payment schedule:
+- 40% initial
+- 30% design approval
+- 30% final acceptance</p>
+<p>Populate representative:</p>
+<ul>
+<li>Leads</li>
+<li>Clients</li>
+<li>Projects</li>
+<li>Tasks</li>
+<li>Proposals</li>
+<li>Invoices</li>
+<li>Payments</li>
+<li>Emails</li>
+<li>Documents</li>
+<li>Approvals</li>
+<li>Bugs</li>
+<li>Maintenance agreements</li>
+</ul>
+<p>Seed data must be clearly labeled as demonstration data.</p>
+<p>Do not mix development records with production information.</p>
+<hr/>
+<h2 id="33-documentation">33. DOCUMENTATION</h2>
+<p>Provide complete setup and user documentation.</p>
+<p>Include:</p>
+<ol>
+<li>System overview</li>
+<li>Installation instructions</li>
+<li>Virtual environment setup</li>
+<li>Dependency installation</li>
+<li>Environment configuration</li>
+<li>SQLite database initialization</li>
+<li>Flask migration commands</li>
+<li>Application startup</li>
+<li>Scheduler startup</li>
+<li>SMTP/yagmail configuration</li>
+<li>Email test procedure</li>
+<li>Client creation instructions</li>
+<li>Project workflow instructions</li>
+<li>Document template editing</li>
+<li>Payment recording</li>
+<li>Backup and restoration</li>
+<li>Troubleshooting</li>
+<li>Production deployment considerations</li>
+</ol>
+<p>Document any manually required setup steps.</p>
+<p>Never claim that integrations are configured or functioning without actual verification.</p>
+<hr/>
+<h2 id="34-development-output-requirements">34. DEVELOPMENT OUTPUT REQUIREMENTS</h2>
+<p>Build the complete application in working increments.</p>
+<p>For each phase:</p>
+<ol>
+<li>Explain the implementation objective.</li>
+<li>Identify files being created or modified.</li>
+<li>Implement functional backend code.</li>
+<li>Implement required database models.</li>
+<li>Implement HTML templates.</li>
+<li>Implement CSS and JavaScript.</li>
+<li>Connect frontend elements to actual backend routes.</li>
+<li>Add validation and error handling.</li>
+<li>Add automated tests.</li>
+<li>Run available checks.</li>
+<li>Report which features are operational.</li>
+<li>Report any incomplete or unverified functionality.</li>
+</ol>
+<p>Avoid placeholder buttons that do nothing.</p>
+<p>Avoid fake dashboard metrics that appear to be real business data.</p>
+<p>Avoid silently ignoring failed operations.</p>
+<p>Use consistent naming conventions and maintainable code.</p>
+<p>When a feature depends on a third-party service or credentials that are unavailable, build a clearly labeled configuration interface and provide working test-mode behavior where reasonable.</p>
+<p>Do not invent successful test results or completed integrations.</p>
+<hr/>
+<h2 id="35-final-acceptance-criteria">35. FINAL ACCEPTANCE CRITERIA</h2>
+<p>The application is complete when the administrator can:</p>
+<ol>
+<li>Create a lead.</li>
+<li>Qualify and convert the lead into a client.</li>
+<li>Record the initial inquiry.</li>
+<li>Conduct and document discovery.</li>
+<li>Define a project scope.</li>
+<li>Generate and revise a proposal.</li>
+<li>Record proposal acceptance.</li>
+<li>Generate a contract.</li>
+<li>Create an initial invoice.</li>
+<li>Verify an initial payment.</li>
+<li>Begin client onboarding.</li>
+<li>Manage design submissions and approval.</li>
+<li>Track website development.</li>
+<li>Manage testing and revisions.</li>
+<li>Record final acceptance.</li>
+<li>Generate the final invoice.</li>
+<li>Record verified final payment.</li>
+<li>Track deployment and launch.</li>
+<li>Generate handover documents.</li>
+<li>Close the project.</li>
+<li>Offer and manage maintenance.</li>
+<li>View financial and project analytics.</li>
+<li>Generate and approve email drafts.</li>
+<li>Send authorized emails through yagmail.</li>
+<li>View email and activity logs.</li>
+<li>Export important documents and data.</li>
+<li>Search all relevant client and project records.</li>
+<li>Recover from common errors without corrupting project data.</li>
+</ol>
+<p>All lifecycle stages must operate as one connected system.</p>
+<p>The purpose of WebDev CRM is to reduce administrative work so the developer can concentrate on delivering websites while maintaining professional client communication, financial oversight, organized documentation, and reliable project operations.</p>
+<p>Begin with the architecture, database design, and Phase 1 implementation, then continue systematically through the roadmap while ensuring each phase remains functional.</p><div class="reader-next"><span>Keep your next step close.</span><a href="../documentation.html">Back to the documentation library →</a></div></article></div>
+</main>
+<footer class="site-footer wrap"><div class="footer-top"><div><a aria-label="Hanami CRM home" class="brand" href="../index.html"><img alt="" aria-hidden="true" class="brand-mark" height="1254" src="../assets/brand/hanami-mark.png" width="1254"/>hanami <span class="brand-tag">CRM</span></a><p>A clearer way through<br/>the business of building websites.</p></div><nav aria-label="Footer navigation"><div><span class="mono">WORKSPACE</span><a href="../requirements.html">Features &amp; requirements</a><a href="../installation.html">Installation</a><a href="https://github.com/Khaiyen-Salaria/Hanami">GitHub</a></div><div><span class="mono">GOOD TO KNOW</span><a href="../documentation.html">Documentation</a><a href="../faq.html">FAQs</a><a href="license.html">MIT License</a></div></nav></div><div class="footer-bottom"><span>Made by <a href="https://khaiyen-salaria.github.io/khaiyensalaria.github.iov2/">Khaiyen Salaria ↗</a></span><span>Clear, fluid, and alive.</span><a href="#main">Back to top ↑</a></div></footer>
+<span class="sr-only" id="doc-copy-status" role="status"></span>
+</body></html>

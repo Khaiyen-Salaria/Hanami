@@ -1,0 +1,385 @@
+{
+  "revision": "Portfolio palette and glass restoration",
+  "audits": [
+    {
+      "page": "404.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "documentation.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "faq.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "index.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "installation.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/architecture.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/first-run.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/license.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/operations.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/readme.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/specification.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/user-guide.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/validation.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "requirements.html",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "404.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "documentation.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "faq.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "index.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "installation.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/architecture.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/first-run.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/license.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/operations.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/readme.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/specification.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/user-guide.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/validation.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "requirements.html",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "404.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "documentation.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "faq.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "index.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "installation.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/architecture.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/first-run.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/license.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/operations.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/readme.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/specification.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/user-guide.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "learn/validation.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "requirements.html",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "page": "404.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "documentation.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "faq.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "index.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "installation.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/architecture.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/first-run.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/license.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/operations.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/readme.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/specification.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/user-guide.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "learn/validation.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "page": "requirements.html",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    }
+  ],
+  "overflow": [],
+  "errors": [],
+  "checks": [
+    "Blue/navy theme metadata across all pages",
+    "Theme switching and reload persistence",
+    "Dark code blocks match the navy palette",
+    "Workflow autoplay and pause persistence across pages",
+    "Reduced-motion stops animation",
+    "No horizontal overflow at sampled 320\u20131920px widths"
+  ],
+  "date": "2026-12-26",
+  "lighthouse_mobile": {
+    "url": "http://127.0.0.1:4173/Hanami/",
+    "version": "13.9.1",
+    "categories": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 1205.6082,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 1205.6082,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "total-blocking-time": {
+        "value": 0,
+        "unit": "millisecond"
+      },
+      "speed-index": {
+        "value": 1205.6082,
+        "unit": "millisecond"
+      }
+    },
+    "scope": "Local simulated mobile audit; not field data or a search ranking guarantee."
+  }
+}

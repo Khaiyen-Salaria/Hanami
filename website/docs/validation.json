@@ -1,0 +1,129 @@
+{
+  "checks": [
+    "Metadata, JSON-LD, unique H1, section labels and anchor destinations",
+    "All local links and public assets return HTTP 200",
+    "No horizontal overflow at 320, 375, 390, 768, 1024, 1440 and 1920 pixels",
+    "All four screenshot selectors update the image, description and full-size link",
+    "Clipboard copies both exact repository commands",
+    "Theme changes and persists after reload",
+    "Motion pauses, persists, and respects reduced-motion preferences",
+    "Mobile keyboard menu, Escape, destination focus, and native FAQ keyboard behavior",
+    "Nested missing pages return the styled custom 404 and correct home link",
+    "No-JavaScript mobile content, navigation, screenshot links and FAQ disclosures",
+    "Theme and motion controls work when local storage is unavailable",
+    "No JavaScript errors or failed requests during successful interaction flows"
+  ],
+  "accessibility": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "violations": [],
+      "passes": 26
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "violations": [],
+      "passes": 26
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "violations": [],
+      "passes": 26
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "violations": [],
+      "passes": 26
+    }
+  ],
+  "additional_checks": [
+    "Visible labels match accessible names",
+    "Screenshot failure preserves current image and retry recovers",
+    "Clipboard denial selects commands for manual copy"
+  ],
+  "lighthouse": {
+    "mobile": {
+      "version": "13.9.1",
+      "fetch_time": "2026-12-24T16:55:32.529Z",
+      "url": "http://127.0.0.1:4173/Hanami/",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "1.1\u00a0s",
+        "largest-contentful-paint": "1.1\u00a0s",
+        "total-blocking-time": "120\u00a0ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "1.3\u00a0s"
+      }
+    },
+    "desktop": {
+      "version": "13.9.1",
+      "fetch_time": "2026-12-24T16:56:01.400Z",
+      "url": "http://127.0.0.1:4173/Hanami/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "0.3\u00a0s",
+        "largest-contentful-paint": "0.3\u00a0s",
+        "total-blocking-time": "0\u00a0ms",
+        "cumulative-layout-shift": "0.003",
+        "speed-index": "0.4\u00a0s"
+      }
+    }
+  },
+  "initial_lighthouse": {
+    "mobile": {
+      "version": "13.9.1",
+      "fetch_time": "2026-12-24T14:30:36.299Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    },
+    "desktop": {
+      "version": "13.9.1",
+      "fetch_time": "2026-12-24T14:29:30.900Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    }
+  },
+  "brand_revision": {
+    "font": "Hanami Flow",
+    "characters_per_face": 209,
+    "weights": [
+      400,
+      500
+    ],
+    "formats": [
+      "TTF",
+      "WOFF2"
+    ],
+    "outline_bounds_valid": true,
+    "heading_character_coverage_complete": true,
+    "logo_size": [
+      1254,
+      1254
+    ],
+    "logo_alpha_range": [
+      0,
+      255
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+name: Hanami website
+
+# Pushes and pull requests validate a package. Only a manual run publishes it.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'website/**'
+      - 'docs/**'
+      - 'assets/screenshots/**'
+      - 'README.md'
+      - 'LICENSE'
+      - '.github/workflows/website.yml'
+  pull_request:
+    paths:
+      - 'website/**'
+      - 'docs/**'
+      - 'assets/screenshots/**'
+      - 'README.md'
+      - 'LICENSE'
+      - '.github/workflows/website.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hanami-website-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: website/tools/requirements*.txt
+      - name: Install website checks
+        run: |
+          python -m pip install -r website/tools/requirements-browser.txt
+          python -m playwright install --with-deps chromium
+      - name: Build and validate the production package
+        run: python website/tools/prepare_launch.py
+      - name: Check navigation, motion, and public content
+        run: python website/tools/check_browser.py
+      - name: Save the reviewed launch package
+        uses: actions/upload-artifact@v7
+        with:
+          name: hanami-website
+          path: |
+            website/dist/hanami-website.zip
+            website/dist/launch-manifest.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload Pages artifact for a manual launch
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: website/dist/site
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: hanami-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Publish the validated website
+        id: deployment
+        uses: actions/deploy-pages@v4

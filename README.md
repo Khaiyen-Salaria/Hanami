@@ -273,6 +273,7 @@ Hanami/
 
 ## Documentation
 
+- [CRM website and documentation](website/README.md) — product website, searchable documentation, OS-specific installation guides, local preview, SEO configuration, and manual publishing instructions.
 - [User guide](docs/user-guide.md) — workflows from lead qualification through maintenance and support.
 - [Deployment and operations](docs/deployment.md) — production setup, environment configuration, scheduler operation, backups, and recovery.
 - [Validation record](docs/validation.md) — recorded test, lint, and interface checks, including known integration limits.
