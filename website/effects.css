@@ -76,12 +76,12 @@ html:not(.motion-running) .app-frame,html:not(.motion-running) .feature-card,htm
 .support-card:hover{border-color:var(--accent-bright);box-shadow:var(--hover-shadow)}
 .support-card-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
 .support-card-heading img{width:40px;height:40px;object-fit:contain}
-.support-price{margin:0 0 25px;line-height:1.1}.support-price>span:first-child{font:500 4rem/1 var(--display);color:var(--text);letter-spacing:-.045em}.support-price>span:last-child{font-size:.85rem;color:var(--muted)}
+.support-price{margin:0 0 25px;line-height:1.1}.support-price>span:first-child{font:500 clamp(2.4rem,4vw,3.5rem)/1.1 var(--display);color:var(--text);letter-spacing:-.045em}.support-price>span:last-child{font-size:.85rem;color:var(--muted)}
 .support-card h3{font-size:1.7rem;margin-bottom:17px}.support-card>p:not(.support-price){font-size:.85rem}
 .support-facts{padding:20px 0 20px 20px;margin:0 0 22px;border-block:1px solid var(--border);color:var(--muted);font-size:.78rem}.support-facts li{padding-left:6px;margin-block:9px}.support-facts li::marker{color:var(--accent)}
 .support-action .button{width:100%;text-align:center;gap:12px}.support-pending{color:var(--muted);background:var(--soft);cursor:default}.support-pending:hover{transform:none;box-shadow:none}.support-pending::before{display:none}
 .support-action p{font-size:.72rem;line-height:1.7;margin:12px 0 20px}.support-card p.support-note{font-size:.69rem;line-height:1.75;margin:0}
 @media(max-width:1050px){.support-section{gap:45px}.support-card{padding:28px}}
-@media(max-width:760px){.support-section{grid-template-columns:1fr;gap:32px}.support-copy>p:not(.eyebrow){max-width:550px;font-size:.9rem}.support-card{width:100%;max-width:550px;margin-inline:auto}.support-price>span:first-child{font-size:3.5rem}}
+@media(max-width:760px){.support-section{grid-template-columns:1fr;gap:32px}.support-copy>p:not(.eyebrow){max-width:550px;font-size:.9rem}.support-card{width:100%;max-width:550px;margin-inline:auto}.support-price>span:first-child{font-size:clamp(2rem,8vw,3.5rem)}}
 @media(max-width:360px){.support-card{padding:23px}.support-action .button{font-size:.72rem;padding-inline:10px}}
 @media print{.support-section{display:block}.support-card{break-inside:avoid;background:white;box-shadow:none}.support-card::before{display:none}}
