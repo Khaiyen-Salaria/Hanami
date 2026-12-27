@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation on Linux, macOS &amp; Windows | Hanami CRM</title>
+<meta name="description" content="A complete local setup, from your operating system to your first workspace. Choose your platform, then follow the shared steps.">
+
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f7fb">
+<link rel="canonical" href="https://khaiyen-salaria.github.io/Hanami/installation.html">
+<link rel="icon" href="assets/brand/hanami-mark.png" type="image/png">
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanami-flow-medium.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hanami CRM">
+<meta property="og:title" content="Installation on Linux, macOS &amp; Windows | Hanami CRM">
+<meta property="og:description" content="A complete local setup, from your operating system to your first workspace. Choose your platform, then follow the shared steps."><meta property="og:url" content="https://khaiyen-salaria.github.io/Hanami/installation.html">
+<meta property="og:image" content="https://khaiyen-salaria.github.io/Hanami/assets/social-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hanami CRM. Your freelance business, in full bloom.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Installation on Linux, macOS &amp; Windows | Hanami CRM">
+<meta name="twitter:description" content="A complete local setup, from your operating system to your first workspace. Choose your platform, then follow the shared steps."><meta name="twitter:image" content="https://khaiyen-salaria.github.io/Hanami/assets/social-preview.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="docs.css"><link rel="stylesheet" href="effects.css">
+<script src="theme.js"></script><script src="script.js" defer></script><script src="docs.js" defer></script><script src="effects.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://khaiyen-salaria.github.io/Hanami/installation.html#webpage", "url": "https://khaiyen-salaria.github.io/Hanami/installation.html", "name": "Installation on Linux, macOS & Windows | Hanami CRM", "description": "A complete local setup, from your operating system to your first workspace. Choose your platform, then follow the shared steps.", "inLanguage": "en", "isPartOf": {"@id": "https://khaiyen-salaria.github.io/Hanami/#website"}, "about": {"@id": "https://khaiyen-salaria.github.io/Hanami/#software"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hanami CRM", "item": "https://khaiyen-salaria.github.io/Hanami/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://khaiyen-salaria.github.io/Hanami/documentation.html"}, {"@type": "ListItem", "position": 3, "name": "Install Hanami CRM", "item": "https://khaiyen-salaria.github.io/Hanami/installation.html"}]}]}</script>
+</head><body class="docs-page" data-site-root="">
+<div class="reading-progress" aria-hidden="true"></div>
+<svg aria-hidden="true" class="svg-definitions" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></symbol>
+<symbol id="external" viewbox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></symbol>
+<symbol id="github" viewbox="0 0 24 24"><path d="M9 19c-4 1-4-2-5-2m10 5v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4s-1.2-.4-4.1 1.5a14 14 0 0 0-7.5 0C3.7-.2 2.5.2 2.5.2a5.3 5.3 0 0 0-.1 4 5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3a3.4 3.4 0 0 0-1 2.6V22" transform="translate(2 1) scale(.88)"></path></symbol>
+<symbol id="people" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-17a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v3"></path></symbol>
+<symbol id="board" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="M9 3v18m6-18v18M6 7v4m6-4v7m6-7v10"></path></symbol>
+<symbol id="document" viewbox="0 0 24 24"><path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8m-8 4h5"></path></symbol>
+<symbol id="check" viewbox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+<symbol id="server" viewbox="0 0 24 24"><rect height="7" rx="2" width="18" x="3" y="3"></rect><rect height="7" rx="2" width="18" x="3" y="14"></rect><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5m-5 11h5"></path></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner wrap">
+<a aria-label="Hanami CRM home" class="brand" href="index.html"><img alt="" aria-hidden="true" class="brand-mark" height="1254" src="assets/brand/hanami-mark.png" width="1254"/>hanami <span class="brand-tag">CRM</span></a>
+<nav aria-label="Main navigation" id="main-nav"><a href="requirements.html">Features</a><a href="documentation.html">Docs</a><a href="faq.html">FAQs</a><a aria-current="page" class="nav-install" href="installation.html">Get Hanami ↗</a></nav>
+<div class="nav-actions"><button aria-pressed="false" class="icon-button motion-toggle nav-motion" hidden="" type="button"><span aria-hidden="true" class="motion-symbol">Ⅱ</span><span class="motion-label sr-only">Pause motion</span></button><button aria-label="Switch to dark mode" class="icon-button theme-toggle" hidden="" type="button"><svg aria-hidden="true" class="icon moon" viewbox="0 0 24 24"><path d="M20 13a8 8 0 0 1-9-9 8.5 8.5 0 1 0 9 9Z"></path></svg><svg aria-hidden="true" class="icon sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg></button><a class="button button-small button-primary" href="installation.html">Get Hanami<span aria-hidden="true">↗</span></a><button aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation" class="icon-button menu-toggle" hidden="" type="button"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path class="menu-open-icon" d="M4 8h16M4 16h16"></path><path class="menu-close-icon" d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+</div>
+</header>
+<main id="main" class="wrap">
+<header class="doc-hero">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Hanami</a><span aria-hidden="true">/</span><a href="documentation.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Installation</span></nav>
+<p class="eyebrow">Installation</p><h1>Install Hanami CRM</h1><p class="doc-intro">A complete local setup, from your operating system to your first workspace. Choose your platform, then follow the shared steps.</p>
+<div class="doc-actions"><a class="button button-secondary button-small" href="assets/documents/installation.md" download>Download Markdown ↓</a></div>
+</header>
+<div class="reading-layout"><aside class="reader-sidebar"><details class="reader-menu" open><summary>Explore the docs</summary><nav aria-label="Documentation"><a href="documentation.html">Documentation home</a><a href="requirements.html">Features & requirements</a><a href="installation.html" aria-current="page">Install Hanami</a><a href="learn/first-run.html">Your first workspace</a><a href="learn/readme.html">README</a><a href="learn/user-guide.html">User guide</a><a href="learn/operations.html">Deployment & operations</a><a href="learn/architecture.html">Architecture</a><a href="learn/validation.html">Validation record</a><a href="faq.html">FAQs</a></nav></details><details class="reader-toc" open><summary>On this page</summary><nav aria-label="On this page"><a href="#before-you-start">Before you start</a><a href="#prepare">1. Prepare your operating system</a><a href="#python">2. Install Python 3.12</a><a href="#dependencies">3. Get Hanami and install its dependencies</a><a href="#configuration">4. Configure your environment</a><a href="#account">5. Initialize the database and create your account</a><a href="#demo">6. Optional: explore fictional demo data</a><a href="#web">7. Start the web application</a><a href="#scheduler">8. Start the scheduler</a><a href="#verify">9. Verify the installation</a><a href="#production">Moving to persistent hosting</a><a href="#troubleshooting">Installation troubleshooting</a></nav></details><script>if(matchMedia("(max-width: 760px)").matches)document.currentScript.parentElement.querySelectorAll("details").forEach(d=>d.open=false);</script></aside><article class="prose" id="article"><h2 id="before-you-start">Before you start</h2>
+<p>This guide sets up a <strong>new local Hanami workspace</strong> with the web application and scheduler. Use Python <strong>3.12</strong>, as documented by the repository. You will create your own administrator account; no client records or live email account are preconfigured. Review the <a href="requirements.html#system-requirements">system requirements</a> first.</p>
+<p>The OS-specific commands below prepare Git and the Python installer. The remaining Hanami steps are shared by Linux, macOS, and the Ubuntu shell inside Windows WSL. Run them as your normal user. Use elevated privileges only where an OS preparation step explicitly shows <code>sudo</code> or asks for an Administrator terminal.</p>
+<div class="callout">
+<p><strong>Already have a workspace?</strong> Follow the <a href="learn/first-run.html#update-an-existing-installation">update and backup guidance</a> instead of copying a new environment file or seeding demo records over existing data.</p>
+</div>
+<h2 id="prepare">1. Prepare your operating system</h2>
+<div class="install-selector" hidden="" id="install-selector">
+<div><label for="install-os">Operating system</label><select id="install-os"><option value="linux">Linux</option><option value="macos">macOS</option><option value="windows">Windows · WSL 2</option></select></div>
+<div id="distro-field"><label for="install-distro">Linux distribution</label><select id="install-distro"><option value="ubuntu">Ubuntu / Debian / Linux Mint</option><option value="fedora">Fedora</option><option value="arch">Arch / EndeavourOS / Manjaro</option><option value="opensuse">openSUSE</option></select></div>
+<p id="install-selection-status" role="status">Choose your system to see the matching preparation steps.</p>
+</div>
+<noscript><p>JavaScript is off. All OS preparation sections are shown below. Complete the section for your system, then continue to step 2.</p></noscript>
+<section class="platform-panel" data-install-distro="ubuntu" data-install-platform="linux">
+<h3 id="ubuntu">Ubuntu, Debian, or Linux Mint</h3>
+<p><strong>Terminal: Bash on Linux.</strong> Install Git, curl, and the certificate bundle. The optional DejaVu package supports the document exporter's expected font path.</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install git curl ca-certificates fonts-dejavu-core
+</code></pre>
+<p>Different distribution releases ship different Python versions. Step 2 uses uv to install Python 3.12 explicitly; you do not need to replace your distribution's Python or add a third-party Python package repository.</p>
+</section>
+<section class="platform-panel" data-install-distro="fedora" data-install-platform="linux">
+<h3 id="fedora">Fedora</h3>
+<p><strong>Terminal: Bash on Linux.</strong> Prepare the download tools, then continue to the shared Python step.</p>
+<pre><code class="language-bash">sudo dnf install git curl ca-certificates
+</code></pre>
+<p>Use the managed Python 3.12 environment below even if Fedora's default Python is newer. PDF character coverage can depend on the font location; see the <a href="requirements.html#pdf-documents-and-language-coverage">PDF notes</a>.</p>
+</section>
+<section class="platform-panel" data-install-distro="arch" data-install-platform="linux">
+<h3 id="arch">Arch, EndeavourOS, or Manjaro</h3>
+<p><strong>Terminal: Bash on Linux.</strong> The command below also performs a full system update; review the proposed package changes. Arch-based systems should avoid partial upgrades.</p>
+<pre><code class="language-bash">sudo pacman -Syu --needed git curl ca-certificates
+</code></pre>
+<p>The rolling system Python may differ from Hanami's documented version. Use Python 3.12 in the isolated environment below. See the <a href="requirements.html#pdf-documents-and-language-coverage">PDF font-location notes</a> if you need extended characters in documents.</p>
+</section>
+<section class="platform-panel" data-install-distro="opensuse" data-install-platform="linux">
+<h3 id="opensuse">openSUSE</h3>
+<p><strong>Terminal: Bash on Linux.</strong> Install Git and the download prerequisites using zypper.</p>
+<pre><code class="language-bash">sudo zypper refresh
+sudo zypper install git curl ca-certificates
+</code></pre>
+<p>Continue with the explicit Python 3.12 environment below. See the <a href="requirements.html#pdf-documents-and-language-coverage">PDF font-location notes</a> before relying on extended character coverage in exports.</p>
+</section>
+<section class="platform-panel" data-install-platform="macos">
+<h3 id="macos">macOS</h3>
+<p><strong>Terminal: Terminal.app, using zsh or Bash.</strong> If Git is not installed, install <a href="https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/">Apple's Command Line Tools</a>:</p>
+<pre><code class="language-bash">xcode-select --install
+</code></pre>
+<p>Complete the installer dialog before continuing. If the tools are already installed, skip that command. Verify Git:</p>
+<pre><code class="language-bash">git --version
+</code></pre>
+<p>macOS includes curl. The next step uses uv to select Python 3.12. If you already use Homebrew, <code>brew install uv</code> is an alternative to the standalone uv installer in step 2. Use just one uv installation method. Apple Silicon and Intel installations depend on compatible Python/dependency builds; this guide is not a claim of a separate Hanami validation run on each Mac architecture.</p>
+</section>
+<section class="platform-panel" data-install-platform="windows">
+<h3 id="windows">Windows with WSL 2</h3>
+<p><strong>First terminal: PowerShell as Administrator.</strong> Microsoft's current one-command WSL setup requires Windows 11 or Windows 10 version 2004 / build 19041 or later. Follow your organization's device policy if virtualization or installation is managed.</p>
+<pre><code class="language-powershell">wsl --install -d Ubuntu
+</code></pre>
+<p>Restart Windows when prompted. Open <strong>Ubuntu</strong> from the Start menu and complete creation of your Linux username and password. If WSL is already installed, use <code>wsl --list --verbose</code> to inspect it and <code>wsl --list --online</code> to see available distributions. Microsoft documents <a href="https://learn.microsoft.com/en-us/windows/wsl/install">WSL installation and troubleshooting</a>.</p>
+<p><strong>Now switch to the Ubuntu terminal.</strong> Every remaining command in this guide runs inside Ubuntu, not PowerShell. Install the Linux prerequisites:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install git curl ca-certificates fonts-dejavu-core
+</code></pre>
+<p>Use the Linux home directory for the checkout, as shown in step 3. After the web server starts, open <code>http://localhost:5000</code> in your Windows browser. If localhost forwarding is unavailable on your setup, check Microsoft's <a href="https://learn.microsoft.com/en-us/windows/wsl/networking">WSL networking guide</a>.</p>
+<p><strong>Why WSL?</strong> The scheduler imports POSIX <code>fcntl</code> file locking, which native Windows Python does not provide. Native PowerShell can run the web application, but that alone does not provide the full scheduled automation and email-queue workflow. This guide uses WSL so those features can run together. Windows sleep, shutdown, or a stopped WSL instance also stops scheduled work.</p>
+</section>
+<h2 id="python">2. Install Python 3.12</h2>
+<p><strong>Terminal: Linux, macOS, or Ubuntu inside WSL.</strong> Skip the uv installer if <code>uv --version</code> already works. The standalone installer below comes from Astral; its <a href="https://docs.astral.sh/uv/getting-started/installation/">installation documentation</a> also offers package-manager and downloadable-binary alternatives.</p>
+<pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
+source "$HOME/.local/bin/env"
+</code></pre>
+<p>Then install the documented Python version:</p>
+<pre><code class="language-bash">uv --version
+uv python install 3.12
+</code></pre>
+<p>If uv is not found after installation, open a new terminal or use the environment-file path printed by its installer. uv provides a managed Python distribution and leaves your OS Python in place. See its <a href="https://docs.astral.sh/uv/guides/install-python/">Python installation guide</a>.</p>
+<h2 id="dependencies">3. Get Hanami and install its dependencies</h2>
+<p>These commands create <code>Hanami</code> in your home folder. If that folder already exists, use your existing checkout or choose a separate empty location; do not overwrite an established workspace.</p>
+<pre><code class="language-bash">cd ~
+git clone https://github.com/Khaiyen-Salaria/Hanami.git
+cd Hanami
+uv venv --python 3.12 --seed .venv
+source .venv/bin/activate
+python --version
+python -m pip install -r requirements.txt
+python -m pip check
+</code></pre>
+<p>Confirm that <code>python --version</code> reports <strong>3.12.x</strong>. <code>requirements.txt</code> installs the runtime features, including Flask, the scheduler library, PDF generation, and Waitress. For contribution work, install <code>requirements-dev.txt</code> instead to also get the project's test and lint tools. You do not need Node.js to run Hanami.</p>
+<h2 id="configuration">4. Configure your environment</h2>
+<p>From the repository root, with the virtual environment active:</p>
+<pre><code class="language-bash">cp .env.example .env
+python -c "import secrets; print(secrets.token_hex(32))"
+</code></pre>
+<p>Open <code>.env</code> in your text editor. Paste the generated value after <code>SECRET_KEY=</code> and save the file. Keep the key and this file private. Do not use an example key from a website or replace it on every restart.</p>
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Setting</th>
+<th scope="col">For this local installation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APP_ENV</code></td>
+<td>Keep <code>development</code> while evaluating locally.</td>
+</tr>
+<tr>
+<td><code>SECRET_KEY</code></td>
+<td>Set the generated value from the command above.</td>
+</tr>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td>Keep <code>sqlite:///webdev_crm.sqlite3</code> unless intentionally using a separate database.</td>
+</tr>
+<tr>
+<td><code>BUSINESS_TIMEZONE</code></td>
+<td>Review <code>Asia/Manila</code>; set the appropriate IANA timezone for your business.</td>
+</tr>
+<tr>
+<td><code>DEFAULT_CURRENCY</code></td>
+<td>Review <code>PHP</code> and set your intended project currency.</td>
+</tr>
+<tr>
+<td><code>SESSION_COOKIE_SECURE</code></td>
+<td>Keep <code>false</code> for local HTTP. Production HTTPS requires <code>true</code>.</td>
+</tr>
+<tr>
+<td><code>EMAIL_TEST_MODE</code></td>
+<td>Keep <code>true</code> for evaluation. No real email is sent in test mode.</td>
+</tr>
+<tr>
+<td><code>AUTOMATIONS_PAUSED</code></td>
+<td>The example uses <code>false</code>. Scheduled work still requires the separate scheduler process.</td>
+</tr>
+</tbody>
+</table></div>
+<p>SMTP credentials are optional for this local test-mode installation. See <a href="learn/operations.html#email-test-procedure">live email configuration</a> when you choose to enable real sending.</p>
+<h2 id="account">5. Initialize the database and create your account</h2>
+<pre><code class="language-bash">flask --app run:create_app db upgrade
+flask --app run:create_app seed-templates
+flask --app run:create_app create-admin --email you@example.com --name "Your Name"
+</code></pre>
+<p>Replace the email and name with your own. The administrator command prompts for a password of at least <strong>12 characters</strong>. There is no default account or shared login. Schema migrations and templates do not create your actual client records.</p>
+<h2 id="demo">6. Optional: explore fictional demo data</h2>
+<p>Only on a <strong>fresh development database</strong>, after creating the administrator:</p>
+<pre><code class="language-bash">flask --app run:create_app seed-demo
+</code></pre>
+<p>The demo labels its records as fictional and keeps email in test mode. Skip this step for a clean business workspace. Never seed a database containing real client records; use a separate instance for evaluation. This is a one-time optional setup step, not a normal startup command.</p>
+<h2 id="web">7. Start the web application</h2>
+<p><strong>Terminal 1</strong>, from <code>~/Hanami</code>, with <code>.venv</code> active:</p>
+<pre><code class="language-bash">flask --app run:create_app run --host 127.0.0.1 --port 5000
+</code></pre>
+<p>Leave this terminal open. Visit <strong>http://127.0.0.1:5000</strong> and sign in with the account you created. In Windows WSL, use <strong>http://localhost:5000</strong> from the Windows browser. This Flask server is for local use; persistent hosting uses the production setup below.</p>
+<h2 id="scheduler">8. Start the scheduler</h2>
+<p>Open <strong>Terminal 2</strong> in the same OS environment as Terminal 1. On Windows, open a second <strong>Ubuntu</strong> terminal.</p>
+<pre><code class="language-bash">cd ~/Hanami
+source .venv/bin/activate
+python -m scheduler
+</code></pre>
+<p>Run <strong>exactly one scheduler per instance/database</strong>. It uses the same <code>.env</code> and database as the web app. Keep both terminals open while testing scheduled jobs. The web app does not launch the scheduler automatically, and scheduled work cannot execute while the process or host is stopped.</p>
+<h2 id="verify">9. Verify the installation</h2>
+<ul>
+<li>Sign in and open the dashboard, a client page, project board, and calendar.</li>
+<li>Confirm your timezone, currency, business details, and template content.</li>
+<li>Generate and inspect a PDF, especially names and currency symbols.</li>
+<li>Review and approve a harmless draft to yourself in test mode; queue it and confirm a <strong>simulated</strong> outcome while the scheduler runs.</li>
+<li>In another terminal, <code>curl http://127.0.0.1:5000/health</code> should return a JSON object with <code>"status": "ok"</code>. This checks the web application/database, not the scheduler or real SMTP delivery.</li>
+</ul>
+<p>Continue with <a href="learn/first-run.html">your first workspace</a> and the <a href="learn/user-guide.html">user guide</a>. The <a href="requirements.html#what-is-included-after-installation">feature overview</a> explains what is included and what you still configure.</p>
+<h2 id="production">Moving to persistent hosting</h2>
+<p>Before exposing Hanami beyond localhost, follow <a href="learn/operations.html">deployment and operations</a>. Use Waitress behind an HTTPS reverse proxy, configure production secrets/cookies, supervise the web and scheduler processes separately, and test backup/restore. A domain, server, SMTP account, payment service, and client-website deployment are not provisioned by installation.</p>
+<h2 id="troubleshooting">Installation troubleshooting</h2>
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Symptom</th>
+<th scope="col">What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uv</code> is not found</td>
+<td>Open a new terminal or source the environment file named by the uv installer.</td>
+</tr>
+<tr>
+<td>Python is not 3.12</td>
+<td>Activate <code>~/Hanami/.venv</code>. Verify that this environment was created using <code>--python 3.12</code>.</td>
+</tr>
+<tr>
+<td><code>flask</code> or a package is missing</td>
+<td>Activate the environment and rerun <code>python -m pip install -r requirements.txt</code>, then <code>python -m pip check</code>.</td>
+</tr>
+<tr>
+<td>Package installation cannot reach the internet</td>
+<td>Check your connection, proxy, and certificate configuration. Do not disable certificate validation.</td>
+</tr>
+<tr>
+<td><code>fcntl</code> is missing on Windows</td>
+<td>The scheduler is running in native Windows Python. Use the Ubuntu environment in WSL.</td>
+</tr>
+<tr>
+<td>Missing database tables</td>
+<td>Run <code>flask --app run:create_app db upgrade</code> from the same checkout/environment as the web server.</td>
+</tr>
+<tr>
+<td>Email stays queued</td>
+<td>Start the one scheduler for this database, check automation settings, and confirm draft approval.</td>
+</tr>
+<tr>
+<td>The email result says simulated</td>
+<td>That is expected during evaluation. Live delivery needs both test-mode settings disabled and working SMTP.</td>
+</tr>
+<tr>
+<td>Another scheduler owns the instance</td>
+<td>Check for an already running scheduler; use a single worker rather than launching duplicates.</td>
+</tr>
+<tr>
+<td>Port 5000 is in use</td>
+<td>Stop the conflicting local process or start Flask with an unused port such as <code>--port 5001</code>, then use that port in the browser and health check.</td>
+</tr>
+<tr>
+<td>A PDF is missing characters</td>
+<td>Check the <a href="requirements.html#pdf-documents-and-language-coverage">exporter's font-location limitation</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The installation instructions are assembled from Hanami's documented commands and official platform/tool documentation. They are not a claim that every listed OS release has been independently tested. The <a href="learn/validation.html">validation record</a> states the project's recorded test environment and integration limits.</p><div class="reader-next"><span>Keep your next step close.</span><a href="documentation.html">Back to the documentation library →</a></div></article></div>
+</main>
+<footer class="site-footer wrap"><div class="footer-top"><div><a aria-label="Hanami CRM home" class="brand" href="index.html"><img alt="" aria-hidden="true" class="brand-mark" height="1254" src="assets/brand/hanami-mark.png" width="1254"/>hanami <span class="brand-tag">CRM</span></a><p>A clearer way through<br/>the business of building websites.</p></div><nav aria-label="Footer navigation"><div><span class="mono">WORKSPACE</span><a href="requirements.html">Features &amp; requirements</a><a href="installation.html">Installation</a><a href="https://github.com/Khaiyen-Salaria/Hanami">GitHub</a></div><div><span class="mono">GOOD TO KNOW</span><a href="documentation.html">Documentation</a><a href="faq.html">FAQs</a><a href="learn/license.html">MIT License</a></div></nav></div><div class="footer-bottom"><span>Made by <a href="https://khaiyen-salaria.github.io/khaiyensalaria.github.iov2/">Khaiyen Salaria ↗</a></span><span>Clear, fluid, and alive.</span><a href="#main">Back to top ↑</a></div></footer>
+<span class="sr-only" id="doc-copy-status" role="status"></span>
+</body></html>

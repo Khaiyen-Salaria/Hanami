@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Validation Record | Hanami CRM</title>
+<meta name="description" content="Read the repository&#x27;s recorded checks, test environment, and operational limits.">
+
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f7fb">
+<link rel="canonical" href="https://khaiyen-salaria.github.io/Hanami/learn/validation.html">
+<link rel="icon" href="../assets/brand/hanami-mark.png" type="image/png">
+<link rel="preload" href="../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/hanami-flow-medium.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hanami CRM">
+<meta property="og:title" content="Project Validation Record | Hanami CRM">
+<meta property="og:description" content="Read the repository&#x27;s recorded checks, test environment, and operational limits."><meta property="og:url" content="https://khaiyen-salaria.github.io/Hanami/learn/validation.html">
+<meta property="og:image" content="https://khaiyen-salaria.github.io/Hanami/assets/social-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hanami CRM. Your freelance business, in full bloom.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Project Validation Record | Hanami CRM">
+<meta name="twitter:description" content="Read the repository&#x27;s recorded checks, test environment, and operational limits."><meta name="twitter:image" content="https://khaiyen-salaria.github.io/Hanami/assets/social-preview.png">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../effects.css">
+<script src="../theme.js"></script><script src="../script.js" defer></script><script src="../docs.js" defer></script><script src="../effects.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://khaiyen-salaria.github.io/Hanami/learn/validation.html#webpage", "url": "https://khaiyen-salaria.github.io/Hanami/learn/validation.html", "name": "Project Validation Record | Hanami CRM", "description": "Read the repository's recorded checks, test environment, and operational limits.", "inLanguage": "en", "isPartOf": {"@id": "https://khaiyen-salaria.github.io/Hanami/#website"}, "about": {"@id": "https://khaiyen-salaria.github.io/Hanami/#software"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hanami CRM", "item": "https://khaiyen-salaria.github.io/Hanami/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://khaiyen-salaria.github.io/Hanami/documentation.html"}, {"@type": "ListItem", "position": 3, "name": "The validation record", "item": "https://khaiyen-salaria.github.io/Hanami/learn/validation.html"}]}]}</script>
+</head><body class="docs-page" data-site-root="../">
+<div class="reading-progress" aria-hidden="true"></div>
+<svg aria-hidden="true" class="svg-definitions" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></symbol>
+<symbol id="external" viewbox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></symbol>
+<symbol id="github" viewbox="0 0 24 24"><path d="M9 19c-4 1-4-2-5-2m10 5v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4s-1.2-.4-4.1 1.5a14 14 0 0 0-7.5 0C3.7-.2 2.5.2 2.5.2a5.3 5.3 0 0 0-.1 4 5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3a3.4 3.4 0 0 0-1 2.6V22" transform="translate(2 1) scale(.88)"></path></symbol>
+<symbol id="people" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-17a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v3"></path></symbol>
+<symbol id="board" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="M9 3v18m6-18v18M6 7v4m6-4v7m6-7v10"></path></symbol>
+<symbol id="document" viewbox="0 0 24 24"><path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8m-8 4h5"></path></symbol>
+<symbol id="check" viewbox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+<symbol id="server" viewbox="0 0 24 24"><rect height="7" rx="2" width="18" x="3" y="3"></rect><rect height="7" rx="2" width="18" x="3" y="14"></rect><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5m-5 11h5"></path></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner wrap">
+<a aria-label="Hanami CRM home" class="brand" href="../index.html"><img alt="" aria-hidden="true" class="brand-mark" height="1254" src="../assets/brand/hanami-mark.png" width="1254"/>hanami <span class="brand-tag">CRM</span></a>
+<nav aria-label="Main navigation" id="main-nav"><a href="../requirements.html">Features</a><a aria-current="page" href="../documentation.html">Docs</a><a href="../faq.html">FAQs</a><a class="nav-install" href="../installation.html">Get Hanami ↗</a></nav>
+<div class="nav-actions"><button aria-pressed="false" class="icon-button motion-toggle nav-motion" hidden="" type="button"><span aria-hidden="true" class="motion-symbol">Ⅱ</span><span class="motion-label sr-only">Pause motion</span></button><button aria-label="Switch to dark mode" class="icon-button theme-toggle" hidden="" type="button"><svg aria-hidden="true" class="icon moon" viewbox="0 0 24 24"><path d="M20 13a8 8 0 0 1-9-9 8.5 8.5 0 1 0 9 9Z"></path></svg><svg aria-hidden="true" class="icon sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg></button><a class="button button-small button-primary" href="../installation.html">Get Hanami<span aria-hidden="true">↗</span></a><button aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation" class="icon-button menu-toggle" hidden="" type="button"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path class="menu-open-icon" d="M4 8h16M4 16h16"></path><path class="menu-close-icon" d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+</div>
+</header>
+<main id="main" class="wrap">
+<header class="doc-hero">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Hanami</a><span aria-hidden="true">/</span><a href="../documentation.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Project validation</span></nav>
+<p class="eyebrow">Project validation</p><h1>The validation record</h1><p class="doc-intro">Read the repository&#x27;s recorded checks, test environment, and operational limits.</p>
+<div class="doc-actions"><a class="button button-secondary button-small" href="../assets/documents/validation.md" download>Download Markdown ↓</a><a class="inline-link" href="https://github.com/Khaiyen-Salaria/Hanami/blob/main/docs/validation.md">View source on GitHub ↗</a></div>
+</header>
+<div class="reading-layout"><aside class="reader-sidebar"><details class="reader-menu" open><summary>Explore the docs</summary><nav aria-label="Documentation"><a href="../documentation.html">Documentation home</a><a href="../requirements.html">Features & requirements</a><a href="../installation.html">Install Hanami</a><a href="first-run.html">Your first workspace</a><a href="readme.html">README</a><a href="user-guide.html">User guide</a><a href="operations.html">Deployment & operations</a><a href="architecture.html">Architecture</a><a href="validation.html" aria-current="page">Validation record</a><a href="../faq.html">FAQs</a></nav></details><details class="reader-toc" open><summary>On this page</summary><nav aria-label="On this page"><a href="#hanami-ui-update">Hanami UI update</a></nav></details><script>if(matchMedia("(max-width: 760px)").matches)document.currentScript.parentElement.querySelectorAll("details").forEach(d=>d.open=false);</script></aside><article class="prose" id="article"><div class="callout"><strong>A recorded project check</strong><p>Dates and results below belong to the repository’s validation record. They are not a fresh test of your machine, every supported platform, or your SMTP provider.</p></div>
+<p>Validated on 12 October 2026 using Python 3.12 in the development cloud environment.</p>
+<ul>
+<li><code>python -m pytest -q</code>: <strong>118 passed</strong>, with no warnings. Includes the fictional lead-to-handover lifecycle, approval/payment gates, full upfront settlement, CRM validation, financial immutability, QA/revisions, maintenance scheduling, authentication/CSRF, uploads, email queue reliability with mocked SMTP, and backup/restore.</li>
+<li><code>ruff check app tests scheduler</code>: passed.</li>
+<li><code>ruff format --check app tests scheduler migrations</code>: passed.</li>
+<li><code>flask --app run:create_app db upgrade</code>, <code>seed-templates</code>, and <code>db check</code>: passed; no migration drift.</li>
+<li><code>python -m pip check</code>: no broken requirements.</li>
+<li><code>bash scripts/setup.sh</code>: completed successfully on the prepared checkout, including repeatable migration and template initialization.</li>
+<li>Chromium browser review: 30 desktop views and five mobile views returned HTTP 200, with no JavaScript errors or page overflow. A real CSRF-protected login was exercised. Screens included CRM, all delivery workspaces, tasks, calendar, finance, documents, email, analytics and settings.</li>
+<li>Running Waitress: <code>/health</code> returned the expected JSON; <code>/login</code> returned an actual CSRF-enabled form.</li>
+<li>Dedicated scheduler: persisted scan jobs completed; a second process was rejected by the instance lock.</li>
+</ul>
+<p>The dashboard screenshot uses a separate, clearly labeled fictional demonstration database. The primary environment database contains default templates and scheduler records, without a default administrator or sample client records.</p>
+<p>Real SMTP delivery was <strong>not tested</strong>: no provider credentials were supplied. Test mode and mocked transport tests verified local queue behavior, TLS configuration, retries and uncertain-outcome handling. Hosting, electronic signatures, bank/payment-provider processing, and external client website deployment are separate operations; the CRM records their reviewed evidence. Granular team roles and client portal access are outside the current administrator-only release.</p>
+<h2 id="hanami-ui-update">Hanami UI update</h2>
+<p>The simplified interface was checked with the same 118-test suite (all passed) and 35 Chromium desktop/mobile views (all HTTP 200, no JavaScript errors or page overflow). The dashboard uses flat totals and project/task tables, with charts available in Analytics. The app, login screen, exports, and default document/email branding use Hanami. Updated desktop and mobile screenshots contain fictional demonstration data only.</p><div class="reader-next"><span>Keep your next step close.</span><a href="../documentation.html">Back to the documentation library →</a></div></article></div>
+</main>
+<footer class="site-footer wrap"><div class="footer-top"><div><a aria-label="Hanami CRM home" class="brand" href="../index.html"><img alt="" aria-hidden="true" class="brand-mark" height="1254" src="../assets/brand/hanami-mark.png" width="1254"/>hanami <span class="brand-tag">CRM</span></a><p>A clearer way through<br/>the business of building websites.</p></div><nav aria-label="Footer navigation"><div><span class="mono">WORKSPACE</span><a href="../requirements.html">Features &amp; requirements</a><a href="../installation.html">Installation</a><a href="https://github.com/Khaiyen-Salaria/Hanami">GitHub</a></div><div><span class="mono">GOOD TO KNOW</span><a href="../documentation.html">Documentation</a><a href="../faq.html">FAQs</a><a href="license.html">MIT License</a></div></nav></div><div class="footer-bottom"><span>Made by <a href="https://khaiyen-salaria.github.io/khaiyensalaria.github.iov2/">Khaiyen Salaria ↗</a></span><span>Clear, fluid, and alive.</span><a href="#main">Back to top ↑</a></div></footer>
+<span class="sr-only" id="doc-copy-status" role="status"></span>
+</body></html>

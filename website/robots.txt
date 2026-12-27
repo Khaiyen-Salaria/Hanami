@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khaiyen-salaria.github.io/Hanami/sitemap.xml

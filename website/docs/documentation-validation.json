@@ -1,0 +1,291 @@
+{
+  "validated_at": "2026-12-26",
+  "scope": "Product and documentation website expansion",
+  "browser": {
+    "pages": 13,
+    "audits": [
+      {
+        "page": "index.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "installation.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "requirements.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "documentation.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "faq.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/first-run.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/readme.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/user-guide.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/operations.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/architecture.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/validation.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/specification.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/license.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "index.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "installation.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "requirements.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "documentation.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "faq.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/first-run.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/readme.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/user-guide.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/operations.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/architecture.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/validation.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/specification.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/license.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      }
+    ],
+    "overflow": [],
+    "errors": [],
+    "interactions": [
+      "Six platform selections, URL state and reload",
+      "Platform hash links reveal matching section; switching removes stale hash",
+      "Copy success and clipboard-denied selection fallback",
+      "Search results, no results, clear, and literal input rendering",
+      "FAQ deep-link opening, search, empty state, clear",
+      "Mobile navigation opens and closes with Escape",
+      "Without JS: all OS instructions, FAQ disclosures and complete README with 20 images"
+    ]
+  },
+  "installation": {
+    "environment": "Linux x86_64, Python 3.12.15, isolated temporary copy",
+    "steps": [
+      {
+        "command": "python -m pip check",
+        "result": "No broken requirements found."
+      },
+      {
+        "command": "python -m flask --app run:create_app db upgrade",
+        "result": ""
+      },
+      {
+        "command": "python -m flask --app run:create_app seed-templates",
+        "result": "Document and email templates are ready."
+      },
+      {
+        "command": "python -m flask --app run:create_app create-admin --email website-check@example.com --name Website check",
+        "result": "Administrator created. Sign in using the credentials you supplied."
+      },
+      {
+        "command": "python -m flask --app run:create_app seed-demo",
+        "result": "Fictional demonstration workspace created. All business records are examples; email remains in test mode."
+      }
+    ],
+    "runtime": {
+      "health": {
+        "status": "ok"
+      },
+      "login_page": 200,
+      "scheduler": "started and remained running",
+      "duplicate_scheduler": "rejected"
+    },
+    "not_tested": [
+      "OS package-manager preparation on other distributions",
+      "macOS",
+      "Windows WSL",
+      "live SMTP",
+      "production hosting",
+      "hardware capacity"
+    ]
+  },
+  "lighthouse": [
+    {
+      "page": "index",
+      "preset": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1205.7948,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0
+      }
+    },
+    {
+      "page": "documentation",
+      "preset": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1052.406,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 35.5
+      }
+    },
+    {
+      "page": "installation",
+      "preset": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1206.4286,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 36.5
+      }
+    },
+    {
+      "page": "documentation",
+      "preset": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 301.4442,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0
+      }
+    }
+  ],
+  "additional_checks": [
+    "All 14 HTML pages passed local link, fragment, unique-title, metadata, JSON-LD, sitemap and search-target validation.",
+    "Search-index network failure and retry passed.",
+    "Nested 404 status and return-home link passed.",
+    "Public artifact staging excludes maintenance tools, sources, app code and private data.",
+    "JavaScript syntax and git diff whitespace checks passed."
+  ],
+  "limitations": [
+    "Browser automation and local simulated Lighthouse audits are not real-device or field-performance certification.",
+    "No macOS, Windows WSL, other Linux distribution preparation, live SMTP, hardware capacity or production deployment validation was performed.",
+    "Existing application data was not used; smoke-test processes were stopped."
+  ]
+}

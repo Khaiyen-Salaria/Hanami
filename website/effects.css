@@ -1,0 +1,68 @@
+/* Clear, Fluid, and Alive — light, depth, and response beyond the hero. */
+:root{--reflection:rgba(28,145,228,.1);--hover-shadow:0 18px 42px -24px rgba(20,76,141,.4)}
+:root[data-theme="dark"]{--reflection:rgba(87,198,255,.09);--hover-shadow:0 18px 42px -24px rgba(0,0,0,.65)}
+body::before{inset:-12%;animation:ambient-drift 26s ease-in-out infinite alternate paused}
+body::after{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 65% 85%,var(--wash-cyan),transparent 48%);animation:ambient-crossflow 34s ease-in-out infinite alternate paused}
+.motion-running body::before,.motion-running body::after{animation-play-state:running}
+@keyframes ambient-drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
+@keyframes ambient-crossflow{from{transform:translate3d(4%,3%,0)}to{transform:translate3d(-5%,-3%,0)}}
+
+/* A single, continuous glass header with content aligned to the page. */
+.site-header{box-shadow:0 1px 0 rgba(255,255,255,.03)}
+.nav-motion{font:16px/1 var(--mono)}
+.motion-symbol{display:inline-block;width:9px;height:11px;border-inline:2px solid currentColor;vertical-align:-1px}
+.motion-toggle[aria-pressed="true"] .motion-symbol{border:0;background:currentColor;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+.nav-motion:disabled{opacity:.55}
+#main-nav>a:not(.nav-install){position:relative}
+#main-nav>a:not(.nav-install)::after{content:"";position:absolute;inset:auto 0 7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+#main-nav>a:hover::after,#main-nav>a:focus-visible::after,#main-nav>a[aria-current="page"]::after{transform:scaleX(1)}
+#main-nav a.nav-install{display:none}
+.js .nav-motion[hidden]{display:inline-grid!important;visibility:hidden}
+
+/* Stable hit targets; light and small movements make the response clear. */
+.button{position:relative;isolation:isolate;overflow:hidden;transition:background .2s,box-shadow .35s var(--ease),transform .35s var(--ease)}
+.button::before{content:"";position:absolute;inset:-50% -80%;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%);transform:translateX(-45%);transition:transform .75s var(--ease)}
+.button>span,.inline-link>span,.card-arrow,.resource-list>a>span:last-child{transition:transform .35s var(--ease)}
+.button:hover,.button:focus-visible{box-shadow:var(--hover-shadow)}
+.button:hover::before,.button:focus-visible::before{transform:translateX(45%)}
+.button:hover>span,.inline-link:hover>span{transform:translate(3px,-2px)}
+.button:active{transform:translateY(0) scale(.98)}
+.inline-link{background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .3s var(--ease),color .2s}
+.inline-link:hover{background-size:100% 1px;text-decoration:none}
+.icon-button,.preview-controls button,.story-steps button{transition:background .2s,box-shadow .2s,transform .3s var(--ease)}
+.icon-button:active,.preview-controls button:active,.story-steps button:active{transform:scale(.95)}
+.preview-controls button:hover{background:var(--surface)}
+.preview-controls button[aria-pressed="true"]{box-shadow:var(--shadow)}
+
+.feature-card:not(.feature-card-blue),.ownership-diagram,.os-card,.library-card:not(:first-child){background-color:var(--panel)}
+.feature-card,.os-card,.library-card,.ownership-diagram,.workspace-gallery,.app-frame{transition:border-color .35s,box-shadow .4s var(--ease),transform .5s var(--ease);background-image:radial-gradient(450px circle at var(--pointer-x,50%) var(--pointer-y,0%),var(--reflection),transparent 65%)}
+.feature-card:hover,.os-card:hover,.library-card:hover,.ownership-diagram:hover{border-color:var(--accent-bright);box-shadow:var(--hover-shadow)}
+.feature-card:hover,.os-card:hover,.library-card:hover{transform:translateY(-5px)}
+.os-card:hover .card-arrow,.library-card:hover .card-arrow,.resource-list>a:hover>span:last-child{transform:translate(4px,-4px)}
+.feature-card-top .icon{transition:transform .5s var(--ease)}
+.feature-card:hover .feature-card-top .icon{transform:translateY(-3px) rotate(-5deg)}
+.workspace-gallery{perspective:1200px}
+.app-frame{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-style:preserve-3d}
+.resource-list>a{transition:background .2s,padding .35s var(--ease)}
+.resource-list>a:hover{padding-inline:16px}
+.faq-list summary{transition:color .2s,padding .35s var(--ease)}
+.faq-list summary>span{transition:transform .35s var(--ease)}
+.faq-list summary:hover{padding-left:8px}
+.motion-running .faq-list details[open]>.faq-answer,.motion-running .faq-list details[open]>p{animation:answer-arrive .4s var(--ease) both}
+@keyframes answer-arrive{from{transform:translateY(-6px)}to{transform:translateY(0)}}
+
+.lifecycle-grid>li{border-top-color:var(--border)}
+.lifecycle-grid>li::after{content:"";position:absolute;top:-2px;left:0;width:100%;height:2px;background:var(--accent);transform-origin:left}
+.motion-running .lifecycle-grid>li.is-visible::after{animation:line-arrive 1.2s var(--ease) both}
+@keyframes line-arrive{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.closing{position:relative;isolation:isolate;overflow:hidden;box-shadow:var(--shadow)}
+.closing::before{content:"";position:absolute;inset:-80% -30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 70% 50%,rgba(56,192,255,.25),transparent 55%);animation:ambient-crossflow 18s ease-in-out infinite alternate paused}
+.motion-running .closing.is-visible::before{animation-play-state:running}
+
+@media(max-width:760px){#main-nav>a:not(.nav-install)::after{inset:auto 0 4px}.feature-card:hover,.os-card:hover,.library-card:hover{transform:none}}
+@media(max-width:360px){.nav-actions>.button{display:none}#main-nav a.nav-install{display:flex}}
+@media(hover:none),(pointer:coarse){.app-frame{transform:none}.feature-card:hover,.os-card:hover,.library-card:hover,.button:hover{transform:none}.resource-list>a:hover,.faq-list summary:hover{padding-left:0;padding-right:0}}
+html:not(.motion-running) *,html:not(.motion-running) *::before,html:not(.motion-running) *::after{animation-play-state:paused!important;transition:none!important}
+html:not(.motion-running) .app-frame,html:not(.motion-running) .feature-card,html:not(.motion-running) .os-card,html:not(.motion-running) .library-card{transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.app-frame,.feature-card:hover,.os-card:hover,.library-card:hover,.button:hover,.button:active{transform:none}}
+@media print{body::after,.closing::before,.nav-motion{display:none!important}.app-frame{transform:none!important}}

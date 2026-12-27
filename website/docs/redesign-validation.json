@@ -1,0 +1,287 @@
+{
+  "validated_at": "2026-12-26",
+  "scope": "Full motion redesign of the Hanami product and documentation website",
+  "skill": {
+    "url": "https://github.com/Barty-Bart/motion-graphics/blob/main/skills/explainer-engaging/SKILL.md",
+    "revision": "3d83d987d658601d8a1269eb691622bdcd427335",
+    "adaptation": "Silent, interactive SVG workflow for a website"
+  },
+  "browser": {
+    "audits": [
+      {
+        "page": "index.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "404.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "installation.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "requirements.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "documentation.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "faq.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/first-run.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/readme.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/user-guide.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/operations.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/architecture.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/validation.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/specification.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "learn/license.html",
+        "theme": "light",
+        "width": 1440,
+        "violations": []
+      },
+      {
+        "page": "index.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "404.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "installation.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "requirements.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "documentation.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "faq.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/first-run.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/readme.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/user-guide.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/operations.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/architecture.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/validation.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/specification.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      },
+      {
+        "page": "learn/license.html",
+        "theme": "dark",
+        "width": 390,
+        "violations": []
+      }
+    ],
+    "overflow": [],
+    "errors": [],
+    "checks": [
+      "Responsive widths 320, 375, 390, 768, 1024, 1440, 1920",
+      "Six platform paths, URL persistence, fragment selection, copying and fallback, reading progress/TOC",
+      "Search results, empty state, clearing, failed load and retry",
+      "FAQ filtering, reset and direct-answer opening",
+      "Four gallery views, selected state, image-error preservation and retry",
+      "Mobile menu keyboard/Escape behavior",
+      "Motion autoplay, pause persistence, manual stages, offscreen suspension, reduced motion, deterministic arbitrary seeks, exact loop seam, token always in frame at 20 samples/second",
+      "No-JS navigation, static story, full OS instructions, FAQ disclosures, README screenshots and nested 404"
+    ],
+    "motion": {
+      "seam": true,
+      "deterministic": true,
+      "clipped": []
+    }
+  },
+  "lighthouse": [
+    {
+      "page": "index",
+      "preset": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1202.3599,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 76.5
+      }
+    },
+    {
+      "page": "documentation",
+      "preset": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1054.5655,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 32
+      }
+    },
+    {
+      "page": "installation",
+      "preset": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1205.7054,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0
+      }
+    },
+    {
+      "page": "index",
+      "preset": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 325.91949999999997,
+        "cumulative-layout-shift": 1.596158787888555e-05,
+        "total-blocking-time": 0
+      }
+    }
+  ],
+  "initial_installation_audit": {
+    "page": "installation",
+    "preset": "mobile",
+    "scores": {
+      "performance": 85,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1204.4371,
+      "cumulative-layout-shift": 0.2869245395341212,
+      "total-blocking-time": 0
+    }
+  },
+  "correction": "The mobile reader details are collapsed during HTML parsing rather than after first paint. Final installation CLS is zero. Native disclosures still work without JavaScript.",
+  "additional_checks": [
+    "14 pages passed local links, fragments, unique titles, metadata, JSON-LD, sitemap and search-target checks.",
+    "Final mobile reader bootstrap was rechecked for native disclosure interaction, accessibility, and no-JavaScript fallback.",
+    "600px hero line breaks and layout checked after refinement.",
+    "Sharing preview regenerated and inspected at 1200 by 630 pixels."
+  ],
+  "limitations": [
+    "Local simulated Lighthouse data, not production field metrics.",
+    "Automated accessibility checks do not replace screen-reader and real-device review.",
+    "No public deployment or application runtime changes were performed."
+  ]
+}
